@@ -1,10 +1,24 @@
--- RepeatSection v1.2
+-- RepeatSection v1.3
 -- LICENSE: Creative Commons Attribution-Non-Commercial-Share Alike 3.0
 -- Author: alatsombath from 'Ocean', 'Generate Bands' skin
 -- Author2: Dudebaker (modified the original version)
+-- v1.3: Templates are read through utf16BomHandler (UTF-16 LE BOM, UTF-8 and UTF-8 BOM templates work),
+--       '%' in replacement strings is escaped, errors are logged instead of silently writing nothing.
+
+-- Escapes '%' so a string can safely be used as gsub replacement
+local function escapeReplacement(s)
+  return (string.gsub(s, "%%", "%%%%"))
+end
 
 function Initialize()
-  local index, section, gsub, readFile = 1, {}, string.gsub, io.input(SKIN:ReplaceVariables(SELF:GetOption("ReadFile"))):read("*all")
+  local utf16BomHandler = dofile(SKIN:MakePathAbsolute("Scripts\\utf16BomHandler.lua"))
+  local readPath = SKIN:ReplaceVariables(SELF:GetOption("ReadFile"))
+  local readFile, readErr = utf16BomHandler.read(readPath)
+  if not readFile then
+    SKIN:Bang('!Log', 'RepeatSection: cannot read ' .. readPath .. ' (' .. tostring(readErr) .. ')', 'Error')
+    return
+  end
+  local index, section, gsub = 1, {}, string.gsub
   local substitution, lowerLimit, upperLimit = SELF:GetOption("Substitution"), SELF:GetNumberOption("LowerLimit") + 1, SELF:GetNumberOption("UpperLimit") + 1
   local evenString, oddString = SELF:GetOption("EvenString", ""), SELF:GetOption("OddString", "")
   local searchString, searchStringAppend, searchStringPrepend = SELF:GetOption("SearchString", ""), SELF:GetOption("SearchStringAppend", ""), SELF:GetOption("SearchStringPrepend", "")
@@ -16,9 +30,9 @@ function Initialize()
 
     if isempty(evenString) and not isempty(oddString) then
       if i % 2 == 0 then
-        section[index] = gsub(section[index], evenString, oddString)
+        section[index] = gsub(section[index], evenString, escapeReplacement(oddString))
       else
-        section[index] = gsub(section[index], oddString, evenString)
+        section[index] = gsub(section[index], oddString, escapeReplacement(evenString))
       end
     end
 
@@ -38,21 +52,24 @@ function Initialize()
         tmpPrepend = tmpPrepend .. searchString
 
         if not isempty(searchStringAppend) then
-          section[index] = gsub(section[index], searchString, tmpAppend)
+          section[index] = gsub(section[index], searchString, escapeReplacement(tmpAppend))
         end
 
         if not isempty(searchStringPrepend) then
-          section[index] = gsub(section[index], searchString, tmpPrepend)
+          section[index] = gsub(section[index], searchString, escapeReplacement(tmpPrepend))
         end
       end
     end
 
     index = index + 1
   end
-  
-  local utf16BomHandler = dofile(SKIN:MakePathAbsolute("Scripts\\utf16BomHandler.lua"))
-  utf16BomHandler.write(SKIN:ReplaceVariables(SELF:GetOption("WriteFile")), table.concat(section, "\n\n"))
-  
+
+  local writePath = SKIN:ReplaceVariables(SELF:GetOption("WriteFile"))
+  local ok, writeErr = utf16BomHandler.write(writePath, table.concat(section, "\n\n"))
+  if not ok then
+    SKIN:Bang('!Log', 'RepeatSection: cannot write ' .. writePath .. ' (' .. tostring(writeErr) .. ')', 'Error')
+  end
+
   --local file = io.open(SKIN:ReplaceVariables(SELF:GetOption("WriteFile")), "w")
   --local BOM = '\239\187\191'
   --file:write(BOM)

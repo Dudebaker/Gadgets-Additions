@@ -1,11 +1,9 @@
 ; EntryRepeat#
 [MeasureEarthquakesEntryRepeat#]
 Measure=WebParser
-URL=#URL#
-RegExp=(?siU)"properties": {(.*)}
+URL=[MeasureEarthquakes]
 StringIndex=1
-UpdateRate=#RefReshRate#
-UserAgent=#UserAgent#
+RegExp=(?siU)"properties": {(.*)}
 Disabled=#Disabled#
 
 [MeasureEarthquakesEntryRepeat#Region]
@@ -163,3 +161,32 @@ DynamicVariables=1
 Disabled=1
 UpdateDivider=-1
 OnUpdateAction=[!DisableMeasureGroup EntryRepeat#DateFormat]
+
+; Details for the tooltip and the extra row ("|$" keeps the match if a field is missing)
+[MeasureEarthquakesEntryRepeat#Auth]
+Measure=WebParser
+URL=[MeasureEarthquakesEntryRepeat#]
+StringIndex=1
+RegExp=(?siU)(?:"auth": "(.*)"|$)
+StringIndex2=1
+Substitute="":"-"
+UpdateRate=#RefReshRate#
+
+[MeasureEarthquakesEntryRepeat#MagType]
+Measure=WebParser
+URL=[MeasureEarthquakesEntryRepeat#]
+StringIndex=1
+RegExp=(?siU)(?:"magtype": "(.*)"|$)
+StringIndex2=1
+Substitute="":"-"
+UpdateRate=#RefReshRate#
+
+[MeasureEarthquakesEntryRepeat#LastUpdate]
+Measure=WebParser
+URL=[MeasureEarthquakesEntryRepeat#]
+StringIndex=1
+RegExp=(?siU)(?:"lastupdate": "(.*)[\.Z"]|$)
+StringIndex2=1
+Substitute="T":" ","":"-"
+UpdateRate=#RefReshRate#
+

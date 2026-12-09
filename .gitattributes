@@ -1,1 +1,4 @@
-*.ini text
+# Rainmeter skins are UTF-16 LE: never convert line endings (a CRLF conversion inserts single bytes and corrupts the files)
+*.ini -text
+*.inc -text
+*.lua -text

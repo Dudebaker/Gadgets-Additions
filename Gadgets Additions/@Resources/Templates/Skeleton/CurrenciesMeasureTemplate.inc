@@ -32,7 +32,7 @@ RegExp=#RegExpFrom#
 StringIndex2=1
 Substitute="":"generic"
 UpdateRate=#RefreshRate#
-FinishAction=[!SetVariable MarketRepeat#IconBaseURL #URLIcon#[MeasureStringCase:Lower('[&MeasureMarketRepeat#CurrencyBase]')]#URLIconPostfix#][!EnableMeasure MeasureMarketRepeat#IconBase][!DisableMeasure MeasureMarketRepeat#CurrencyBase]
+FinishAction=[!SetVariable MarketRepeat#IconBaseURL [MeasureCurrencyIcon:Url('[&MeasureMarketRepeat#CurrencyBase]')]][!EnableMeasure MeasureMarketRepeat#IconBase][!DisableMeasure MeasureMarketRepeat#CurrencyBase]
 
 [MeasureMarketRepeat#IconBase]
 Measure=WebParser
@@ -54,7 +54,7 @@ StringIndex=1
 RegExp=#RegExpTo#
 StringIndex2=1
 UpdateRate=#RefreshRate#
-FinishAction=[!SetVariable MarketRepeat#IconTargetURL #URLIcon#[MeasureStringCase:Lower('[&MeasureMarketRepeat#CurrencyTarget]')]#URLIconPostfix#][!EnableMeasure MeasureMarketRepeat#IconTarget][!DisableMeasure MeasureMarketRepeat#CurrencyTarget]
+FinishAction=[!SetVariable MarketRepeat#IconTargetURL [MeasureCurrencyIcon:Url('[&MeasureMarketRepeat#CurrencyTarget]')]][!EnableMeasure MeasureMarketRepeat#IconTarget][!DisableMeasure MeasureMarketRepeat#CurrencyTarget]
 
 [MeasureMarketRepeat#IconTarget]
 Measure=WebParser
@@ -67,7 +67,78 @@ Disabled=1
 UpdateRate=#RefreshRate#+1
 UserAgent=#UserAgent#
 FinishAction=[!UpdateMeter MeterMarketRepeat#IconTarget][!Redraw][!DisableMeasure MeasureMarketRepeat#IconTarget]
-OnDownloadErrorAction=[!SetOption MeterMarket2IconTarget MeasureName MeasureMarketGenericIcon][!UpdateMeter MeterMarket2IconTarget][!Redraw][!DisableMeasure MeasureMarket2IconTarget]
+OnDownloadErrorAction=[!SetOption MeterMarketRepeat#IconTarget MeasureName MeasureMarketGenericIcon][!UpdateMeter MeterMarketRepeat#IconTarget][!Redraw][!DisableMeasure MeasureMarketRepeat#IconTarget]
+
+; Details for the tooltip and the extra row
+[MeasureMarketRepeat#Open]
+Measure=WebParser
+URL=[MeasureMarketRepeat#]
+StringIndex=1
+RegExp=#RegExpOpen#
+StringIndex2=1
+DecodeCharacterReference=1
+Substitute="":"-","\u002F":"/"
+UpdateRate=#RefreshRate#
+
+[MeasureMarketRepeat#High]
+Measure=WebParser
+URL=[MeasureMarketRepeat#]
+StringIndex=1
+RegExp=#RegExpHigh#
+StringIndex2=1
+DecodeCharacterReference=1
+Substitute="":"-","\u002F":"/"
+UpdateRate=#RefreshRate#
+
+[MeasureMarketRepeat#Low]
+Measure=WebParser
+URL=[MeasureMarketRepeat#]
+StringIndex=1
+RegExp=#RegExpLow#
+StringIndex2=1
+DecodeCharacterReference=1
+Substitute="":"-","\u002F":"/"
+UpdateRate=#RefreshRate#
+
+[MeasureMarketRepeat#PrevClose]
+Measure=WebParser
+URL=[MeasureMarketRepeat#]
+StringIndex=1
+RegExp=#RegExpPrevClose#
+StringIndex2=1
+DecodeCharacterReference=1
+Substitute="":"-","\u002F":"/"
+UpdateRate=#RefreshRate#
+
+[MeasureMarketRepeat#YearHigh]
+Measure=WebParser
+URL=[MeasureMarketRepeat#]
+StringIndex=1
+RegExp=#RegExpYearHigh#
+StringIndex2=1
+DecodeCharacterReference=1
+Substitute="":"-","\u002F":"/"
+UpdateRate=#RefreshRate#
+
+[MeasureMarketRepeat#YearLow]
+Measure=WebParser
+URL=[MeasureMarketRepeat#]
+StringIndex=1
+RegExp=#RegExpYearLow#
+StringIndex2=1
+DecodeCharacterReference=1
+Substitute="":"-","\u002F":"/"
+UpdateRate=#RefreshRate#
+
+[MeasureMarketRepeat#Time]
+Measure=WebParser
+URL=[MeasureMarketRepeat#]
+StringIndex=1
+RegExp=#RegExpTime#
+StringIndex2=1
+DecodeCharacterReference=1
+Substitute="":"-","\u002F":"/"
+UpdateRate=#RefreshRate#
 
 [MeasureMarketRepeat#Price]
 Measure=WebParser

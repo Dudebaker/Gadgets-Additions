@@ -1,33 +1,27 @@
 ; MarketRepeat# Measures
-[MeasureMarketRepeat#]
-Measure=WebParser
-DynamicVariables=1
-URL=#URLApi##MarketRepeat##
-RegExp=#RegExpMarket#
-UpdateRate=#RefreshRate#
-UserAgent=#UserAgent#
-Header=Authorization: Bearer #APIKey#
-Disabled=#Disabled#
-
 [MeasureMarketRepeat#Name]
-Measure=WebParser
-URL=[MeasureMarketRepeat#]
-StringIndex=1
-RegExp=#RegExpName#
-StringIndex2=1
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].name
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
 Substitute="":"loading"
-UpdateRate=#RefreshRate#
 
 [MeasureMarketRepeat#Symbol]
-Measure=WebParser
-URL=[MeasureMarketRepeat#]
-StringIndex=1
-RegExp=#RegExpSymbol#
-StringIndex2=1
-Substitute="":"generic"
-UpdateRate=#RefreshRate#
-FinishAction=[!SetVariable MarketRepeat#IconURL #URLIcon#[MeasureStringCase:Lower('[&MeasureMarketRepeat#Symbol]')]#URLIconPostfix#][!EnableMeasure MeasureMarketRepeat#Icon][!DisableMeasure MeasureMarketRepeat#Symbol]
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].symbol
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
 DynamicVariables=1
+Substitute="":"generic"
+IfMatch=^(?!generic$).+
+IfMatchAction=[!SetVariable MarketRepeat#IconURL #URLIcon#[MeasureStringCase:Lower('[&MeasureMarketRepeat#Symbol]')]#URLIconPostfix#][!EnableMeasure MeasureMarketRepeat#Icon][!DisableMeasure MeasureMarketRepeat#Symbol]
 
 [MeasureMarketRepeat#Icon]
 Measure=WebParser
@@ -42,47 +36,127 @@ UserAgent=#UserAgent#
 FinishAction=[!UpdateMeter MeterMarketRepeat#BaseIcon][!Redraw][!DisableMeasure MeasureMarketRepeat#Icon]
 
 [MeasureMarketRepeat#Price]
-Measure=WebParser
-URL=[MeasureMarketRepeat#]
-StringIndex=1
-RegExp=#RegExpPrice#
-StringIndex2=1
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].priceUsd
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
 Substitute="":"0.00"
-UpdateRate=#RefreshRate#
 
 [MeasureMarketRepeat#PriceForScaling]
 Measure=Calc
 DynamicVariables=1
-Formula=MeasureMarketRepeat#Price
+Formula=([MeasureMarketRepeat#Price])
 
 [MeasureMarketRepeat#Change]
-Measure=WebParser
-URL=[MeasureMarketRepeat#]
-StringIndex=1
-RegExp=#RegExpChange#
-StringIndex2=1
-UpdateRate=#RefreshRate#
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].changePercent24Hr
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
+Substitute="":"0"
 
 [MeasureMarketRepeat#ChangeForScaling]
 Measure=Calc
 DynamicVariables=1
-Formula=MeasureMarketRepeat#Change
+Formula=([MeasureMarketRepeat#Change])
 IfBelowValue=0
 IfBelowAction=[!SetOption MeterMarketRepeat#ChangePercentValue FontColor "#FontColorMarketDown#"][!SetOption MeterMarketRepeat#ChangeValue FontColor "#FontColorMarketDown#"][!Redraw]
 IfAboveValue=0
 IfAboveAction=[!SetOption MeterMarketRepeat#ChangePercentValue FontColor "#FontColorMarketUp#"][!SetOption MeterMarketRepeat#ChangeValue FontColor "#FontColorMarketUp#"][!Redraw]
 
 [MeasureMarketRepeat#Volume]
-Measure=WebParser
-URL=[MeasureMarketRepeat#]
-StringIndex=1
-RegExp=#RegExpVolume#
-StringIndex2=1
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].volumeUsd24Hr
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
 Substitute="":"0.00"
-UpdateRate=#RefreshRate#
 
 [MeasureMarketRepeat#VolumeForScaling]
 Measure=Calc
 DynamicVariables=1
-Formula=MeasureMarketRepeat#Volume/1000000
+Formula=([MeasureMarketRepeat#Volume]/1000000)
 Disabled=((#CountSection1# < 1) ? 1 : 0)
+
+; Details for the tooltip and the extra row
+[MeasureMarketRepeat#Rank]
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].rank
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
+Substitute="null":"-","":"-"
+
+[MeasureMarketRepeat#MarketCap]
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].marketCapUsd
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
+Substitute="null":"0","":"0"
+
+[MeasureMarketRepeat#MarketCapCalc]
+Measure=Calc
+DynamicVariables=1
+Formula=([MeasureMarketRepeat#MarketCap]/1000000000)
+
+[MeasureMarketRepeat#Supply]
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].supply
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
+Substitute="null":"0","":"0"
+
+[MeasureMarketRepeat#SupplyCalc]
+Measure=Calc
+DynamicVariables=1
+Formula=([MeasureMarketRepeat#Supply]/1000000)
+
+[MeasureMarketRepeat#MaxSupply]
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].maxSupply
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
+RegExpSubstitute=1
+Substitute="^(null)?$":"-","^(\d+)\.\d*$":"\1"
+
+[MeasureMarketRepeat#Vwap]
+Measure=Plugin
+Plugin=JsonParser
+Group=CoinCapData
+Source=[MeasureCoinCap]
+Query=$.data[?(@.id == '#MarketRepeat##')].vwap24Hr
+Logging=NoMatch:0,EmptySource:0
+UpdateDivider=-1
+DynamicVariables=1
+Substitute="null":"0","":"0"
+
+[MeasureMarketRepeat#VwapCalc]
+Measure=Calc
+DynamicVariables=1
+Formula=([MeasureMarketRepeat#Vwap])
+

@@ -26,7 +26,8 @@ MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat# "bitcoin" "#VarPath#
 [MeasureMarketRepeat#]
 Measure=Plugin
 Plugin=InputText
-FontFace=Seqoe UI
+DynamicVariables=1
+FontFace=Segoe UI
 StringStyle=Italic
 MeterStyle=StyleDefault | StyleDisabled | StyleFrameText
 X=[MeterMarketRepeat#Value:X]
@@ -53,7 +54,8 @@ MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat#NumOfDecimals "2" "#V
 [MeasureMarketRepeat#NumOfDecimals]
 Measure=Plugin
 Plugin=InputText
-FontFace=Seqoe UI
+DynamicVariables=1
+FontFace=Segoe UI
 StringStyle=Italic
 InputNumber=1
 InputLimit=2

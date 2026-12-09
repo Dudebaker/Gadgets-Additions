@@ -18,7 +18,8 @@ MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat# "USDEUR" "#VarPath#"
 [MeasureMarketRepeat#]
 Measure=Plugin
 Plugin=InputText
-FontFace=Seqoe UI
+DynamicVariables=1
+FontFace=Segoe UI
 StringStyle=Italic
 MeterStyle=StyleDefault | StyleDisabled | StyleFrameText
 X=[MeterSettingsMarketNamesFrame:X]
