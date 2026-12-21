@@ -9,7 +9,7 @@ Since many things like power control or volume control were never covered by Add
 
 Over time, many more gadgets have been added to the suite which none of both awesome collections ever had.
 
-[![Download](https://img.shields.io/github/v/release/Dudebaker/Gadgets-Additions?logo=github&label=Click%20here%20to%20download&color=blueviolet&style=for-the-badge)](https://github.com/Dudebaker/Gadgets-Additions/releases/download/5.1.0/Gadgets.Additions_5.1.0.rmskin)
+[![Download](https://img.shields.io/github/v/release/Dudebaker/Gadgets-Additions?logo=github&label=Click%20here%20to%20download&color=blueviolet&style=for-the-badge)](https://github.com/Dudebaker/Gadgets-Additions/releases/download/6.0.0/Gadgets.Additions_6.0.0.rmskin)
 
 ## Styling
 
@@ -22,11 +22,9 @@ You can choose between several different styles through the **launcher skin** to
 * **Glass Blur:** Windows 7 styled blurred background (Aero)
 * **Glass Acrylic:** Windows 10 styled blurred background
 
-Both glass variations require Win8/10/11
-
 Each skin has a settings skin and **can be scaled individually for any resolution**.
 
-Detailed descriptions for each setting can be found via tooltips, easily accessible by hovering the setting text with your cursor.
+Detailed descriptions for each setting can be found via tooltips, easily accessible by hovering the question mark icon next to the setting.
 
 ## Language
 
@@ -57,7 +55,8 @@ You can send me your files or create a pull-request on GitHub so the files will 
   - Uses media-key-strokes to control the current local media player (works out of the box with more or less all local players)
 * **Local Media Control**:
   - Shows metadata from a local media player and the cover-image if available, hover the skin to reveal the controls
-  - The used player has to be set in the settings skin! (AIMP, CAD, iTunes, MediaMonkey, Spotify, Winamp, WMP, WLM)
+  - The used player has to be set in the settings skin! (Windows, AIMP, CAD, iTunes, MediaMonkey, Spotify, Winamp, WMP)
+  - "Windows" works with every app shown in the Windows media controls (Spotify, browsers, ...)
   - Not all features work with all players (more: [Rainmeter Documentation](https://docs.rainmeter.net/manual/measures/nowplaying/#playerlist))
 * **Web Media Control**:
   - Shows metadata from a web media player and the cover-image if available, hover the skin to reveal the controls
@@ -79,16 +78,21 @@ You can send me your files or create a pull-request on GitHub so the files will 
 [![](Screenshots/volume_control_3.png)](Screenshots/volume_control_3.png)
 [![](Screenshots/volume_control_4.png)](Screenshots/volume_control_4.png)
 [![](Screenshots/volume_control_5.png)](Screenshots/volume_control_5.png)
+[![](Screenshots/volume_control_6.png)](Screenshots/volume_control_6.png)
+[![](Screenshots/volume_control_7.png)](Screenshots/volume_control_7.png)
 
 * Shows the audio output of the default audio device
 * The audio device name can be shown/hidden with the context menu
-* Shows the Volume level in percent, volume bar and speaker-icon-change
+* Shows the Volume level in percent, volume bar and speaker-icon-change (icon size selectable)
+* Level bars for the left and right channel with falling peak markers (can be turned off in the settings, also for the analyzers)
 * The volume can be controlled via dragging or double-clicking the volume-bar or using the mouse wheel
 * **Sound analyzers/visualizers are available in the context menu:**
-  - Block Analyzer in multiple sizes (3x3, 5x5, 7x7, 9x9, 11x11, 15x15, 25x25)
-  - Histogram Analyzer with stereo support
-  - Spectrum Analyzer with 20 bars
-  - Surround Analyzer with 7.1 channel support
+  - Block Analyzer in multiple sizes (3x3, 5x5, 7x7, 9x9, 11x11, 15x15, 25x25), the blocks fade out slowly
+  - Circle Analyzer: the bands as rays in green, yellow and red around a centre that pulses with the level
+  - Histogram Analyzer: level history of the left and right channel as a wave in green, yellow and red with peak lines
+  - Mirror Analyzer: bars in green, yellow and red mirrored at the centre line with peak dots
+  - Spectrum Analyzer with 24 bars in green, yellow and red and falling peak bars
+  - Surround Analyzer with 7.1 channel support and falling peak bars
 * Many settings for fine-tuning the analyzers
 
 
@@ -114,12 +118,14 @@ You can send me your files or create a pull-request on GitHub so the files will 
 **HWiNFO Monitor**
 
 [![](Screenshots/hwinfo_monitor.png)](Screenshots/hwinfo_monitor.png)
+[![](Screenshots/hwinfo_monitor_sensors.png)](Screenshots/hwinfo_monitor_sensors.png)
 
 * Shows an infinite amount of HWiNFO sensors ([HWiNFO](https://www.hwinfo.com/) required!)
 * HowTo configure your sensors: [Rainmeter Documentation](https://docs.rainmeter.net/tips/hwinfo/)
+* Sensor picker: lists all sensors shared by HWiNFO with their current value, a click assigns a sensor to an entry
 * The displayed name can be customized for each sensor individually or leave the name-variable blank to use the sensor-name returned by HWiNFO
 * All colors can be customized
-* Hover the sensor to show the minimum, maximum and average values
+* Hover a sensor to show its minimum, maximum and average value in a highlighted row (the title shows the legend)
 
 
 
@@ -133,14 +139,15 @@ You can send me your files or create a pull-request on GitHub so the files will 
 **Launcher**
 
 [![](Screenshots/launcher.png)](Screenshots/launcher.png)
+[![](Screenshots/update_checker.png)](Screenshots/update_checker.png)
 
 * Lists all of my skins with their icon and state (toggle switch)
 * Easy way to open/close each skin – click anywhere on the row, right-click opens the settings of the skin
 * Enable/Disable custom context menu suite wide
 * Language selection (dropdown, new language folders are detected automatically)
-* Select the style suite wide
+* Select the style suite wide (radio buttons)
 * Change the used colors via RGBA values or ColorPicker
-* If a newer version of the suite is available a message will appear (click it to open the download page)
+* Update window: checks GitHub every few hours and opens with the changes of the new version (download, remind me later, skip this version); can be turned off in the Launcher
 
 
 
@@ -149,6 +156,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 [![](Screenshots/notes.png)](Screenshots/notes.png)
 
 * Shows up to 5 notes with titles
+* Notes are edited in place, also with several lines (Shift+Enter for a new line)
 
 
 
@@ -194,9 +202,11 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 [![](Screenshots/shortcuts.png)](Screenshots/shortcuts.png)
 
-* Shows up to 6 shortcuts for files
+* Shows up to 12 shortcuts for files and folders in a grid with 1-6 columns
+* Selectable icon size and labels on/off, the skin width grows automatically
+* Drag & drop files or folders onto the skin to add them, the icon is extracted automatically
 * You can use any file and combine it with any icon
-* The Settings skin contains **[Gen.]-Buttons** with which you'll automatically create and use the icon out of the entered filepath\filename (ex.: C:\Windows\explorer.exe)
+* The settings skin edits one shortcut at a time (switch with the arrows, add with **+**, remove with **-**), the **[Gen.]-Button** creates the icon out of the entered filepath\filename (ex.: C:\Windows\explorer.exe)
 
 
 
@@ -229,6 +239,19 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 
 
+**To-Do**
+
+[![](Screenshots/todo.png)](Screenshots/todo.png)
+
+* Simple task list: type a task into the input field and press Enter to add it
+* Click the box to tick a task off, click the text to edit it, the cross removes it
+* Progress bar with counter, done tasks can be removed with one click
+* Reorder tasks with the arrows shown on hover
+* Due dates: end a task with @date (e.g. "Shopping @24.12."), overdue tasks are shown in red
+* Width, scale, opacity and the progress bar can be changed in the settings skin
+
+
+
 **Usage Monitor**
 
 [![](Screenshots/usage_monitor_1.png)](Screenshots/usage_monitor_1.png)
@@ -243,12 +266,12 @@ You can send me your files or create a pull-request on GitHub so the files will 
 * Shows the current system-resource usage by the following categories (perfmon.exe counters):
   - CPU
   - RAM
-  - GPU (works only with Win 10/11!)
-  - VRAM (works only with Win 10/11!)
+  - GPU
+  - VRAM
   - IO-READ
   - IO-WRITE
   - Custom
-* The GPU/VRAM entries can be hidden via the context menu, useful for Win7/8 users
+* The GPU/VRAM entries can be hidden via the context menu
 * Each category can be clicked to open another skin which shows the top processes (infinite amount)
 * Features:
   - Blacklist (ignore these processes)
@@ -262,22 +285,6 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 
 ## Web Skins
-
-**Parcels**
-
-[![](Screenshots/parcels.png)](Screenshots/parcels.png)
-
-* Tracks your parcels via [parcelsapp.com](https://parcelsapp.com/) (most carriers worldwide)
-* Enter tracking number and an optional name per parcel in the settings skin
-* Shows status, last event, location and date, colored by status (delivered, in transit, pickup, returned)
-* Click a parcel to open its tracking page
-* **Requires API-Key!**
-  - Get your key from: [https://parcelsapp.com/api](https://parcelsapp.com/api)
-  - Refresh rate is at least 10 minutes to save API quota
-* Set the destination country of your parcels in the settings (ISO code like AT/DE or English name), most carriers need it
-* If a parcel can't be tracked the reason is shown (e.g. destination country required, carrier needs more data)
-
-
 
 **Earthquakes**
 
@@ -308,11 +315,29 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 
 
+**Parcels**
+
+[![](Screenshots/parcels.png)](Screenshots/parcels.png)
+
+* Tracks your parcels via [parcelsapp.com](https://parcelsapp.com/) (most carriers worldwide)
+* Enter tracking number and an optional name per parcel in the settings skin
+* Shows status, last event, location and date, colored by status (delivered, in transit, pickup, returned)
+* Click a parcel to open its tracking page
+* **Requires API-Key!**
+  - Get your key from: [https://parcelsapp.com/api](https://parcelsapp.com/api)
+  - Refresh rate is at least 10 minutes to save API quota
+* Set the destination country of your parcels in the settings (ISO code like AT/DE or English name), most carriers need it
+* If a parcel can't be tracked the reason is shown (e.g. destination country required, carrier needs more data)
+
+
+
 **RSS Reader**
 
 [![](Screenshots/rss_reader.png)](Screenshots/rss_reader.png)
 
 * Shows an infinite amount of entries of a RSS-feed (Default: BBC)
+* Selectable number of title lines (1-3) and text lines (0-10), date can be hidden
+* Tooltip with the full description, click opens the article
 
 
 
@@ -327,11 +352,29 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 ## Market Skins
 
+**CryptoCurrencies - Binance**
+
+[![](Screenshots/cryptocurrencies_binance.png)](Screenshots/cryptocurrencies_binance.png)
+
+* Shows an infinite amount of cryptocurrencies fetched from the public [Binance](https://www.binance.com/) market data API
+* Optional history line behind the prices (last 24 hours, collected while the skin is running)
+* **No API key needed**, no credits – one small request per coin (default refresh every 60 seconds, minimum 10 seconds)
+* Use the coin symbol as listed on Binance, e.g. BTC, ETH, SOL
+* Default target currency in the settings (EUR, USDT, USDC, FDUSD, BTC, ETH, BNB, TRY, BRL, JPY, ...; USD = USDT)
+* Each coin can use its own target currency: enter e.g. **BTC/USDT** or **ETH/BTC** as symbol
+* Time span for change and volume selectable (1h / 24h / 7d)
+* Hover a coin for high, low, open price and number of trades in the time span, click it to open the Binance trading page
+* Pairs that don't exist on Binance are marked ("not on Binance")
+* Shows coin icons and the target currency icon, color-change on rise/fall
+
+
+
 **CryptoCurrencies - CoinCap**
 
 [![](Screenshots/cryptocurrencies_coincap.png)](Screenshots/cryptocurrencies_coincap.png)
 
 * Shows an infinite amount of cryptocurrencies fetched from [CoinCap.io](https://www.coincap.io/)
+* Optional history line behind the prices (last 24 hours, collected while the skin is running)
 * Use the coin-name out of the the URL from [CoinCap.io](https://www.coincap.io/)
   - Examples: BTC use bitcoin, for BNB use binance-coin
   - Example URL: [https://coincap.io/assets/**bitcoin**](https://coincap.io/assets/bitcoin)
@@ -351,6 +394,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 [![](Screenshots/cryptocurrencies_coinmarketcap.png)](Screenshots/cryptocurrencies_coinmarketcap.png)
 
 * Alternative to the CoinCap skin, shows an infinite amount of cryptocurrencies fetched from [CoinMarketCap](https://coinmarketcap.com/)
+* Optional history line behind the prices (last 24 hours, collected while the skin is running)
 * Use the coin symbol, e.g. BTC, ETH, SOL
 * Target currency selectable (e.g. EUR, USD, CHF), change shown for 1h / 24h / 7d
 * All coins are fetched with one request per refresh (default every 15 minutes, minimum 5 minutes)
@@ -364,27 +408,12 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 
 
-**CryptoCurrencies - Binance**
-
-[![](Screenshots/cryptocurrencies_binance.png)](Screenshots/cryptocurrencies_binance.png)
-
-* Shows an infinite amount of cryptocurrencies fetched from the public [Binance](https://www.binance.com/) market data API
-* **No API key needed**, no credits – one small request per coin (default refresh every 60 seconds, minimum 10 seconds)
-* Use the coin symbol as listed on Binance, e.g. BTC, ETH, SOL
-* Default target currency in the settings (EUR, USDT, USDC, FDUSD, BTC, ETH, BNB, TRY, BRL, JPY, ...; USD = USDT)
-* Each coin can use its own target currency: enter e.g. **BTC/USDT** or **ETH/BTC** as symbol
-* Time span for change and volume selectable (1h / 24h / 7d)
-* Hover a coin for high, low, open price and number of trades in the time span, click it to open the Binance trading page
-* Pairs that don't exist on Binance are marked ("not on Binance")
-* Shows coin icons and the target currency icon, color-change on rise/fall
-
-
-
 **Currencies**
 
 [![](Screenshots/currencies.png)](Screenshots/currencies.png)
 
 * Shows an infinite amount of currencies fetched from [CNBC](https://www.cnbc.com/)
+* Optional history line behind the prices (last 24 hours, collected while the skin is running)
 * Use the symbol string out of the given URL from [CNBC](https://www.cnbc.com/)
   - Examples: USDEUR, GBP=, EUR=, JPY=, EURCH=
   - Example URL: [https://www.cnbc.com/quotes/?symbol=**USDEUR**](https://www.cnbc.com/quotes/?symbol=USDEUR)
@@ -400,6 +429,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 [![](Screenshots/stocks.png)](Screenshots/stocks.png)
 
 * Shows an infinite amount of stocks fetched from [CNBC](https://www.cnbc.com/)
+* Optional history line behind the prices (last 24 hours, collected while the skin is running)
 * Use the symbol string out of the given URL from [CNBC](https://www.cnbc.com/)
   - Examples: .DJI, DAX, GOOGL, MSFT, .SPX, @GC.1
   - Example URL: [https://www.cnbc.com/quotes/**.DJI**](https://www.cnbc.com/quotes/.DJI)
@@ -412,10 +442,12 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 
 ## Requirements
-* [Rainmeter 4.5.28](https://www.rainmeter.net/) or later
+* [Rainmeter 5.0.1](https://www.rainmeter.net/) or later (64-bit Windows 10 1903 or later / Windows 11)
 * [.NET Framework 4.5](https://www.microsoft.com/en-us/download/details.aspx?id=30653) or later
 * Parcels uses Windows PowerShell 5.1 (included in Windows 10/11)
 * HWiNFO Monitor requires [HWiNFO](https://www.hwinfo.com/) 7.02 or later with the sensors enabled for Gadget/Rainmeter reporting
+
+For 32-bit Windows or Windows versions older than Windows 10 use [version 5.1.0](https://github.com/Dudebaker/Gadgets-Additions/releases/tag/5.1.0), the last one that runs with Rainmeter 4.5.
 
 
 
@@ -423,7 +455,6 @@ You can send me your files or create a pull-request on GitHub so the files will 
 * [SilverAzide](https://github.com/SilverAzide/) for the [Gadgets suite](https://github.com/SilverAzide/Gadgets)
 * [Raiguard](https://github.com/raiguard/) for the [ModernGadgets suite](https://github.com/raiguard/ModernGadgets), the [ColorPickerPlus skin](https://github.com/raiguard/ColorPickerPlus) used by the launcher skin and the HWiNFO parsing code used by the HWiNFO Monitor skin
 * [keifufu](https://github.com/keifufu/) for the [WebNowPlaying plugin](https://github.com/keifufu/WebNowPlaying-Rainmeter) used by the media control skin
-* [NighthawkSLO](https://github.com/NighthawkSLO/) for the [Mouse plugin](https://github.com/NighthawkSLO/Mouse.dll) used by the Volume Control and ColorPickerPlus skins
 * [TheAzack9](https://github.com/TheAzack9/) for the [FrostedGlass plugin](https://github.com/TheAzack9/FrostedGlass) used for the glass blur/acrylic backgrounds
 * [jsmorley](https://github.com/jsmorley/) for the 
   - [ConfigActive plugin](https://github.com/jsmorley/ConfigActive) used by the launcher skin
@@ -432,7 +463,6 @@ You can send me your files or create a pull-request on GitHub so the files will 
 * [brianferguson](https://github.com/brianferguson/) for the 
   - [HotKey plugin](https://github.com/brianferguson/HotKey.dll) used by the Keylocks skin
   - [SysColor plugin](https://github.com/brianferguson/SysColor.dll) used for the accent color backgrounds
-* [e2e8](https://github.com/e2e8/) for the [JsonParser plugin](https://github.com/e2e8/rainmeter-jsonparser) used by the CryptoCurrencies skins (CoinCap, CoinMarketCap, Binance)
 * [NirSoft](https://www.nirsoft.net/utils/nircmd.html) for NirCmd used by the ColorPickerPlus skin
 * [eclectic-tech](https://github.com/eclectic-tech) for the [Template and Generator system](https://forum.rainmeter.net/viewtopic.php?p=175660#p175660)
 * [pasnox](https://github.com/pasnox/) for the [oxygen-icons-package](https://github.com/pasnox/oxygen-icons-png) used through the whole suite

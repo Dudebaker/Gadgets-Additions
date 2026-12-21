@@ -1,7 +1,6 @@
 ; RAMRepeat#
 [MeasureRAMRepeat#]
-Measure=Plugin
-Plugin=UsageMonitor
+Measure=UsageMonitor
 Alias=RAM
 Blacklist=#IgnoreProcesses#
 Whitelist=#OnlyProcesses#

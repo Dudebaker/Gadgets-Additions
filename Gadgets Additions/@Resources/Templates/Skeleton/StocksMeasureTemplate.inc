@@ -14,6 +14,7 @@ Header7=Referer: https://wwww.google.com
 RegExp=#RegExpMarket#
 UpdateRate=#RefreshRate#
 Disabled=#Disabled#
+FinishAction=[!UpdateMeasure MeasureLastUpdate]
 
 [MeasureMarketRepeat#Name]
 Measure=WebParser

@@ -1,22 +1,18 @@
 ; MarketRepeat# Measures
 [MeasureMarketRepeat#Name]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=name
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].name
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="":"loading"
 
 [MeasureMarketRepeat#Symbol]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=symbol
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].symbol
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="":"generic"
@@ -36,12 +32,10 @@ UserAgent=#UserAgent#
 FinishAction=[!UpdateMeter MeterMarketRepeat#BaseIcon][!Redraw][!DisableMeasure MeasureMarketRepeat#Icon]
 
 [MeasureMarketRepeat#Price]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=priceUsd
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].priceUsd
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="":"0.00"
@@ -52,12 +46,10 @@ DynamicVariables=1
 Formula=([MeasureMarketRepeat#Price])
 
 [MeasureMarketRepeat#Change]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=changePercent24Hr
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].changePercent24Hr
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="":"0"
@@ -72,12 +64,10 @@ IfAboveValue=0
 IfAboveAction=[!SetOption MeterMarketRepeat#ChangePercentValue FontColor "#FontColorMarketUp#"][!SetOption MeterMarketRepeat#ChangeValue FontColor "#FontColorMarketUp#"][!Redraw]
 
 [MeasureMarketRepeat#Volume]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=volumeUsd24Hr
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].volumeUsd24Hr
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="":"0.00"
@@ -90,23 +80,19 @@ Disabled=((#CountSection1# < 1) ? 1 : 0)
 
 ; Details for the tooltip and the extra row
 [MeasureMarketRepeat#Rank]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=rank
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].rank
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="null":"-","":"-"
 
 [MeasureMarketRepeat#MarketCap]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=marketCapUsd
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].marketCapUsd
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="null":"0","":"0"
@@ -117,12 +103,10 @@ DynamicVariables=1
 Formula=([MeasureMarketRepeat#MarketCap]/1000000000)
 
 [MeasureMarketRepeat#Supply]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=supply
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].supply
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="null":"0","":"0"
@@ -133,24 +117,20 @@ DynamicVariables=1
 Formula=([MeasureMarketRepeat#Supply]/1000000)
 
 [MeasureMarketRepeat#MaxSupply]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=maxSupply
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].maxSupply
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 RegExpSubstitute=1
 Substitute="^(null)?$":"-","^(\d+)\.\d*$":"\1"
 
 [MeasureMarketRepeat#Vwap]
-Measure=Plugin
-Plugin=JsonParser
+Measure=String
+String=
+CoinCapField=vwap24Hr
 Group=CoinCapData
-Source=[MeasureCoinCap]
-Query=$.data[?(@.id == '#MarketRepeat##')].vwap24Hr
-Logging=NoMatch:0,EmptySource:0
 UpdateDivider=-1
 DynamicVariables=1
 Substitute="null":"0","":"0"

@@ -1,7 +1,6 @@
 ; GPURepeat#
 [MeasureGPURepeat#]
-Measure=Plugin
-Plugin=UsageMonitor
+Measure=UsageMonitor
 Alias=GPU
 Blacklist=#IgnoreProcesses#
 Whitelist=#OnlyProcesses#

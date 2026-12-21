@@ -1,7 +1,6 @@
 ; VRAMRepeat#
 [MeasureVRAMRepeat#]
-Measure=Plugin
-Plugin=UsageMonitor
+Measure=UsageMonitor
 Alias=VRAM
 Blacklist=#IgnoreProcesses#
 Whitelist=#OnlyProcesses#

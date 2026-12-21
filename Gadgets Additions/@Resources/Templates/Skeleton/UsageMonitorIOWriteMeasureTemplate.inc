@@ -1,7 +1,6 @@
 ; IOWriteRepeat#
 [MeasureIOWriteRepeat#]
-Measure=Plugin
-Plugin=UsageMonitor
+Measure=UsageMonitor
 Alias=IOWrite
 Blacklist=#IgnoreProcesses#
 Whitelist=#OnlyProcesses#

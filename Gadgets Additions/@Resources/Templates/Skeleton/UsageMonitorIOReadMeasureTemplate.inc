@@ -1,7 +1,6 @@
 ; IOReadRepeat#
 [MeasureIOReadRepeat#]
-Measure=Plugin
-Plugin=UsageMonitor
+Measure=UsageMonitor
 Alias=IORead
 Blacklist=#IgnoreProcesses#
 Whitelist=#OnlyProcesses#

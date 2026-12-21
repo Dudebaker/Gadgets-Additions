@@ -4,16 +4,15 @@ Measure=Calc
 DynamicVariables=1
 Formula=#PingRepeat#Started#
 IfEqualValue=0
-IfEqualAction=[!HideMeterGroup PingRepeat#][!ShowMeterGroup PingRepeat#Started][!DisableMeasure MeasurePingRepeat#Value][!SetVariable PingRepeat#DownValue 0][!SetVariable PingRepeat#MaxValue 0][!SetVariable PingRepeat#Started 1][!SetOption MeterPingRepeat#Start ImageName "#@#Images\Buttons\stop.png"][!SetOption MeterPingRepeat#StartScaleFix ToolTipText "#LANG_PING_STOP#"][!EnableMeasureGroup PingRepeat#][!CommandMeasure MeasurePingRepeat#Average "Total=0 Counter=0"][!SetOption MeterPingRepeat#DownValue FontColor "#FontColorPingIdle#"][!DisableMeasure MeasurePingRepeat#StartStop]
+IfEqualAction=[!HideMeterGroup PingRepeat#][!ShowMeterGroup PingRepeat#Started][!DisableMeasure MeasurePingRepeat#Value][!SetVariable PingRepeat#DownValue 0][!SetVariable PingRepeat#MaxValue 0][!SetVariable PingRepeat#Started 1][!SetOption MeterPingRepeat#Start SVGImage "#@#Images\Buttons\stop.svg"][!SetOption MeterPingRepeat#StartScaleFix ToolTipText "#LANG_PING_STOP#"][!EnableMeasureGroup PingRepeat#][!CommandMeasure MeasurePingRepeat#Average "Total=0 Counter=0"][!SetOption MeterPingRepeat#DownValue FontColor "#FontColorPingIdle#"][!DisableMeasure MeasurePingRepeat#StartStop]
 IfAboveValue=0
-IfAboveAction=[!ShowMeterGroup PingRepeat#][!HideMeterGroup PingRepeat#Started][!EnableMeasure MeasurePingRepeat#Value][!SetVariable PingRepeat#Started 0][!SetOption MeterPingRepeat#Start ImageName "#@#Images\Buttons\start.png"][!SetOption MeterPingRepeat#StartScaleFix ToolTipText "#LANG_PING_START#"][!DisableMeasure MeasurePingRepeat#Numeric][!DisableMeasureGroup PingRepeat#][!SetVariable PingRepeat#DownValue 0][!SetVariable PingRepeat#MaxValue 0][!DisableMeasure MeasurePingRepeat#StartStop]
+IfAboveAction=[!ShowMeterGroup PingRepeat#][!HideMeterGroup PingRepeat#Started][!EnableMeasure MeasurePingRepeat#Value][!SetVariable PingRepeat#Started 0][!SetOption MeterPingRepeat#Start SVGImage "#@#Images\Buttons\start.svg"][!SetOption MeterPingRepeat#StartScaleFix ToolTipText "#LANG_PING_START#"][!DisableMeasure MeasurePingRepeat#Numeric][!DisableMeasureGroup PingRepeat#][!SetVariable PingRepeat#DownValue 0][!SetVariable PingRepeat#MaxValue 0][!DisableMeasure MeasurePingRepeat#StartStop]
 Disabled=1
 Disabled=#Disabled#
 
 [MeasurePingRepeat#]
 Group=PingRepeat#
-Measure=Plugin
-Plugin=PingPlugin
+Measure=Ping
 DynamicVariables=1
 DestAddress=#PingRepeat#Input#
 UpdateRate=#RefreshRate#

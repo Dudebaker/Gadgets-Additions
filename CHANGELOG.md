@@ -1,5 +1,137 @@
 # Changelog
 
+## 6.0.0 (2026-12-21)
+
+**General:**
+- [NEW] All input fields use the new Rainmeter 5 text field: edit in place with caret, selection, copy/paste and undo, Enter saves, Esc cancels
+- [NEW] Long text fields (URLs, paths, API keys, ...) expand over the whole frame while editing
+- [NEW] Question mark icon next to every setting that has a tooltip
+- [NEW] New close and refresh icons with hover effect
+- [NEW] Icons are vector graphics (SVG) and stay sharp at every scale (skin title icons, buttons, media, volume, shutdown, recycle bin, usage monitor, earthquakes, power plan)
+- [NEW] Refresh button in all web skins with live data, its tooltip shows the time of the last update
+- [NEW] Number fields with plus and minus buttons in the settings skins can also be changed with the mouse wheel
+- [NEW] Toggle switches instead of checkboxes in all settings skins
+- [NEW] New placeholder image while pictures and icons are downloaded
+- [TWEAK] Wider settings skins to make room for the help icons
+- [TWEAK] Requires Rainmeter 5.0.1 or later (64-bit only), 32-bit plugins removed
+- [TWEAK] Built-in Rainmeter 5 measures instead of plugins (Mouse, Ping, RunCommand, Audio, AudioLevel, FileView, SysInfo, Process, Quote, UsageMonitor), the Mouse plugin is no longer included
+- [TWEAK] Setting labels no longer show a tooltip, it moved to the question mark icon
+- [TWEAK] Flat add (+) and remove (-) buttons in all skins and settings skins
+- [TWEAK] The add and remove buttons on a skin sit next to each other at the bottom left and no longer cover the source text
+- [TWEAK] Same distance between the last frame and the window border in all settings skins
+- [REMOVED] JsonParser plugin, JSON responses are read by the built-in WebParser (JsonPointer)
+- [REMOVED] Image files that were replaced by vector icons or no longer used
+- [FIX] Values longer than the input limit were cut off (e.g. RGBA colors in the Launcher, URL in Earthquakes)
+- [FIX] Settings skin still listed the old entries after adding or removing an entry on the skin itself (Cryptocurrencies, Currencies, Parcels, Stocks)
+- [FIX] Error and loading texts touched the skin border
+
+**CryptoCurrencies - CoinCap:**
+- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
+- [NEW] API errors (e.g. monthly credit limit exceeded, invalid key) and connection errors are shown in the skin
+- [FIX] Settings skin: title and entry titles were not translated
+
+**CryptoCurrencies - CoinMarketCap:**
+- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
+- [NEW] Connection errors are shown in the skin
+- [FIX] Calc error in the Rainmeter log before the first data arrived
+
+**CryptoCurrencies - Binance:**
+- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
+
+**Currencies:**
+- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
+- [FIX] "Not enough substrings" errors in the Rainmeter log for values a symbol does not have
+
+**Earthquakes:**
+- [NEW] Connection errors are shown in the skin
+
+**Gallery:**
+- [NEW] Hint when the selected folder contains no images
+
+**Gallery Unsplash:**
+- [FIX] Logo was black on the dark title bar
+
+**HWiNFO Monitor:**
+- [NEW] Sensor picker (settings skin or context menu > "Select sensors"): lists all sensors shared by HWiNFO with their current value, a click assigns a sensor to an entry, name and decimals can be changed there as well
+- [NEW] Tooltip on the title that points to the hover view
+- [TWEAK] Sensors that HWiNFO does not share are shown as "Index N: missing" with a tooltip that explains how to fix it
+- [TWEAK] Wider value column, values like "3786 MHz" or "1000 RPM" are no longer cut off
+- [TWEAK] Redesigned minimum/maximum/average view when hovering a sensor: highlighted row, colored symbols and a legend in the title
+- [FIX] Last sensor cut off at the bottom
+- [FIX] Too much space between the title and the first sensor
+
+**Launcher:**
+- [NEW] Update window: opens automatically when a newer version is available and shows its changes, with download, "Remind me later" and "Skip this version"
+- [NEW] Switch "Check for updates automatically"
+- [TWEAK] Redrawn radio buttons in the style selection
+- [TWEAK] Style and colors have their own frames
+
+**Media Control:**
+- [NEW] PlayerName=Windows supports every app shown in the Windows media controls (Spotify, browsers, ...)
+- [FIX] Tidal logo was not shown in the web media control (typo in the file name)
+- [FIX] Web skins with cover: errors in the Rainmeter log while the browser has not delivered a cover, the placeholder is shown instead
+
+**Notes:**
+- [NEW] Notes can be edited with several lines (Shift+Enter for a new line, Enter saves)
+- [TWEAK] Add and remove buttons moved to the title bar
+- [FIX] Title of note 5 could not be edited
+
+**Parcels:**
+- [TWEAK] Translated skin title (German, Dutch)
+
+**Ping:**
+- [TWEAK] Add and remove buttons moved to the title bar
+- [REMOVED] Leftover "DNSlookup size" settings (the DNSlookup view no longer exists)
+
+**Power Control:**
+- [TWEAK] Each power plan has its own icon (leaf, scale, lightning) instead of dots
+
+**RSS Reader:**
+- [NEW] Connection errors are shown in the skin
+- [NEW] Number of title lines (1-3) and text lines (0-10) selectable, date can be hidden (settings skin)
+- [NEW] Entry height adapts automatically to the selected lines
+- [NEW] Hover highlight and tooltip with the full description
+- [REMOVED] Height setting (replaced by the line settings)
+
+**Search:**
+- [FIX] "Measure not found" error in the Rainmeter log
+
+**Shortcuts:**
+- [NEW] Redesigned skin: grid with 1-6 columns, any number of rows, up to 12 shortcuts
+- [NEW] Selectable icon size (16-128 px) and labels on/off, the skin width grows automatically
+- [NEW] Drag & drop files or folders onto the skin to add them, the icon is extracted automatically
+- [NEW] Hover highlight for each shortcut
+- [NEW] Compact settings: one editor with previous/next arrows instead of a block per shortcut, remove button
+- [NEW] Add button (+) in the editor toolbar
+- [REMOVED] Count setting (replaced by the add and remove buttons)
+
+**Stocks:**
+- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
+- [FIX] "Not enough substrings" errors in the Rainmeter log for values a symbol does not have
+
+**To-Do:**
+- [NEW] New skin: add tasks, tick them off, edit them in place and remove them
+- [NEW] Progress bar with counter and a button to remove all done tasks
+- [NEW] Settings skin: scale, width, opacity, progress bar on/off
+- [NEW] Move tasks up and down with the arrows shown on hover
+- [NEW] Due dates: end a task with @date (e.g. "Shopping @24.12" or "@05.01.2027"), shown on the right, orange when due today and red when overdue
+
+**Usage Monitor:**
+- [TWEAK] Context menu entry "Show GPU/VRAM" without the Windows 10/11 hint
+- [FIX] Settings skin: the frame line crossed the title of the custom counter section
+
+**Volume Control:**
+- [NEW] Size of the speaker icon can be set in the settings skin (12-32 px)
+- [NEW] Circle Analyzer: the bands as rays in green, yellow and red around a centre that pulses with the level
+- [NEW] Mirror Analyzer: bars mirrored at the centre line with peak dots
+- [NEW] Spectrum Analyzer: 24 bars in green, yellow and red with falling peak bars
+- [NEW] Histogram Analyzer: redrawn as a smooth wave in green, yellow and red, with peak lines for both channels
+- [NEW] Surround Analyzer: falling peak bar above every channel
+- [NEW] Block Analyzer: blocks fade out slowly instead of flickering and are brighter
+- [NEW] Falling peak markers on the two level bars of the volume skin
+- [NEW] Setting to show or hide the peak markers in the volume skin and the analyzers
+- [TWEAK] Slim slider handle that follows the height of the volume bar and no longer covers the percentage
+
 ## 5.1.0 (2026-12-07)
 
 **General:**

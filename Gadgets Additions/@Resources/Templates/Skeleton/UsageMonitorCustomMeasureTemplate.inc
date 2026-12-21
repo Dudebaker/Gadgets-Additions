@@ -1,7 +1,6 @@
 ; CustomRepeat#
 [MeasureCustomRepeat#]
-Measure=Plugin
-Plugin=UsageMonitor
+Measure=UsageMonitor
 Category=#CustomCategory#
 Counter=#CustomCounter#
 Blacklist=#IgnoreProcesses#

@@ -1,7 +1,6 @@
 ; CPURepeat#
 [MeasureCPURepeat#]
-Measure=Plugin
-Plugin=UsageMonitor
+Measure=UsageMonitor
 Alias=CPU
 Blacklist=#IgnoreProcesses#
 Whitelist=#OnlyProcesses#

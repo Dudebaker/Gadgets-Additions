@@ -3,28 +3,24 @@
 Meter=String
 MeterStyle=StyleDefault | StyleDisabled | StyleFrameText
 Text=#LANG_STOCKS_SETTINGS_STOCK# Repeat#
-LeftMouseUpAction=[!CommandMeasure "MeasureMarketRepeat#" "ExecuteBatch 1"]
+LeftMouseUpAction=[!TextEdit:Focus MeterMarketRepeat#Value]
 MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat# ".DJIA" "#VarPath#"]#Regenerate#[!Refresh]
-ToolTipTitle=#LANG_STOCKS_SETTINGS_STOCK_TOOLTIP_TITLE#
-ToolTipText=#LANG_STOCKS_SETTINGS_STOCK_TOOLTIP_DESC#
 
 [MeterMarketRepeat#Value]
-Meter=String
-MeterStyle=StyleDefault | StyleDisabled | StyleFrameTextInput | StyleFrameTextInputMedium
-Text=#MarketRepeat##
-LeftMouseUpAction=[!CommandMeasure "MeasureMarketRepeat#" "ExecuteBatch 1"]
+Meter=TextEdit
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameTextEdit | StyleFrameTextEditMedium
 MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat# ".DJIA" "#VarPath#"]#Regenerate#[!Refresh]
+InitialText=#MarketRepeat##
+OnSubmitAction=[!WriteKeyValue Variables MarketRepeat# "[$Input]" "#VarPath#"]#Regenerate#[!Refresh]
+OnFocusAction=[!HideMeter MeterMarketRepeat#Help][!SetOption #CURRENTSECTION# X "([MeterSettingsMarketNamesFrame:X] + 3)"][!SetOption #CURRENTSECTION# W "(([MeterSettingsMarketNamesFrame:W]) - 8)"][!UpdateMeter #CURRENTSECTION#][!TextEdit:SelectAll][!Redraw]
+OnDismissAction=[!SetOption #CURRENTSECTION# X ""][!SetOption #CURRENTSECTION# W ""][!TextEdit:Reset][!UpdateMeter #CURRENTSECTION#][!ShowMeter MeterMarketRepeat#Help][!Redraw]
 
-[MeasureMarketRepeat#]
-Measure=Plugin
-Plugin=InputText
-DynamicVariables=1
-FontFace=Segoe UI
-StringStyle=Italic
-MeterStyle=StyleDefault | StyleDisabled | StyleFrameText
-X=[MeterSettingsMarketNamesFrame:X]
-Y=[MeterMarketRepeat#Value:Y]
-W=[MeterSettingsMarketNamesFrame:W]
-H=[MeterMarketRepeat#Value:H]
-DefaultValue=#MarketRepeat##
-Command1=[!WriteKeyValue Variables MarketRepeat# "$UserInput$" "#VarPath#"]#Regenerate#[!Refresh]
+; Help icons
+[MeterMarketRepeat#Help]
+Meter=SVG
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameHelp
+X=([MeterMarketRepeat#:XW] + 4)
+Y=([MeterMarketRepeat#:Y])
+H=([MeterMarketRepeat#:H])
+ToolTipTitle=#LANG_STOCKS_SETTINGS_STOCK_TOOLTIP_TITLE#
+ToolTipText=#LANG_STOCKS_SETTINGS_STOCK_TOOLTIP_DESC#
