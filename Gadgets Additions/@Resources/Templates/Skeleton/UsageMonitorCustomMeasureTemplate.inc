@@ -14,3 +14,5 @@ Disabled=#Disabled#
 [MeasureCustomRepeat#ForScaling]
 Measure=Calc
 Formula=MeasureCustomRepeat#
+Substitute=".":"[MeasureNumberDecimal]"
+DynamicVariables=1

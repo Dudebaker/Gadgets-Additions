@@ -12,4 +12,6 @@ Disabled=#Disabled#
 
 [MeasureCPURepeat#ForScaling]
 Measure=Calc
-Formula=MeasureCPU1
+Formula=MeasureCPURepeat#
+Substitute=".":"[MeasureNumberDecimal]"
+DynamicVariables=1

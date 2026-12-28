@@ -15,3 +15,5 @@ Disabled=#Disabled#
 [MeasureGPURepeat#ForScaling]
 Measure=Calc
 Formula=MeasureGPURepeat#
+Substitute=".":"[MeasureNumberDecimal]"
+DynamicVariables=1

@@ -1,227 +1,164 @@
 # Changelog
 
+## 6.1.0 (2026-12-28)
+
+**General:**
+- [NEW] Added scaling for the launcher and the settings skins
+- [NEW] Added backup and restore for the settings (launcher settings)
+- [TWEAK] Numbers now use the decimal and thousands separators from Windows
+- [TWEAK] Changed the frames in the launcher, notes and settings skins
+- [FIX] Entries were missing after an update if the count was changed before
+- [FIX] Empty number fields in the settings broke the skin
+- [FIX] Some texts in the settings skins were cut off or overlapped
+- [FIX] Added some missing translations
+
+**CryptoCurrencies, Currencies, Stocks:**
+- [NEW] Added price alarm for each entry
+- [FIX] Updated RegExp for new website source-code (Currencies, Stocks)
+- [FIX] Minus sign was missing on falling prices (Currencies, Stocks)
+- [FIX] Source overlapped the last entry
+
+**Earthquakes:**
+- [FIX] Europe/world icons overlapped the last entry
+- [FIX] URL couldn't be changed in the settings
+
+**HWiNFO Monitor:**
+- [NEW] Added history line for each sensor
+- [NEW] Added limits for each sensor, the entry turns red if exceeded
+- [REMOVED] "Display Sensors", use "Select sensors" instead
+- [FIX] Showed wrong values if HWiNFO uses a comma as decimal separator
+- [FIX] Min and max values were sometimes wrong
+
+**Launcher:**
+- [NEW] Skins are now grouped by category and have a preview image and a settings button
+- [TWEAK] Moved the settings to an own skin
+
+**Media Control:**
+- [FIX] Like/dislike only worked with the english website
+
+**Notes:**
+- [TWEAK] Notes are now empty by default
+
+**Ping:**
+- [FIX] Entries overlapped after a new installation
+
+**Shutdown Control:**
+- [TWEAK] Changed the minutes input so it's visible that it can be clicked
+
+**System Info:**
+- [NEW] Added uptime and a notice if a restart is pending
+- [NEW] Added optional rows for model, CPU, GPU, RAM and BIOS
+- [NEW] Added copy value on click
+- [FIX] Showed the wrong build number
+
+**To-Do:**
+- [FIX] Cyrillic, Chinese and Japanese texts were broken after moving or removing an entry
+
+**Usage Monitor:**
+- [NEW] Added history lines
+- [FIX] Top CPU showed the same value for all processes
+
+**Volume Control:**
+- [FIX] Peak markers couldn't be turned off
+
 ## 6.0.0 (2026-12-21)
 
 **General:**
-- [NEW] All input fields use the new Rainmeter 5 text field: edit in place with caret, selection, copy/paste and undo, Enter saves, Esc cancels
-- [NEW] Long text fields (URLs, paths, API keys, ...) expand over the whole frame while editing
-- [NEW] Question mark icon next to every setting that has a tooltip
-- [NEW] New close and refresh icons with hover effect
-- [NEW] Icons are vector graphics (SVG) and stay sharp at every scale (skin title icons, buttons, media, volume, shutdown, recycle bin, usage monitor, earthquakes, power plan)
-- [NEW] Refresh button in all web skins with live data, its tooltip shows the time of the last update
-- [NEW] Number fields with plus and minus buttons in the settings skins can also be changed with the mouse wheel
-- [NEW] Toggle switches instead of checkboxes in all settings skins
-- [NEW] New placeholder image while pictures and icons are downloaded
-- [TWEAK] Wider settings skins to make room for the help icons
-- [TWEAK] Requires Rainmeter 5.0.1 or later (64-bit only), 32-bit plugins removed
-- [TWEAK] Built-in Rainmeter 5 measures instead of plugins (Mouse, Ping, RunCommand, Audio, AudioLevel, FileView, SysInfo, Process, Quote, UsageMonitor), the Mouse plugin is no longer included
-- [TWEAK] Setting labels no longer show a tooltip, it moved to the question mark icon
-- [TWEAK] Flat add (+) and remove (-) buttons in all skins and settings skins
-- [TWEAK] The add and remove buttons on a skin sit next to each other at the bottom left and no longer cover the source text
-- [TWEAK] Same distance between the last frame and the window border in all settings skins
-- [REMOVED] JsonParser plugin, JSON responses are read by the built-in WebParser (JsonPointer)
-- [REMOVED] Image files that were replaced by vector icons or no longer used
-- [FIX] Values longer than the input limit were cut off (e.g. RGBA colors in the Launcher, URL in Earthquakes)
-- [FIX] Settings skin still listed the old entries after adding or removing an entry on the skin itself (Cryptocurrencies, Currencies, Parcels, Stocks)
-- [FIX] Error and loading texts touched the skin border
+- [NEW] Changed all input fields to the new Rainmeter 5 text fields
+- [NEW] Changed most icons to SVG
+- [NEW] Added refresh button to all web skins
+- [NEW] Added help icons and toggle switches to the settings skins
+- [NEW] Added mouse wheel support for number fields
+- [TWEAK] Requires Rainmeter 5.0.1 or later (64-bit only)
+- [REMOVED] JsonParser and Mouse plugin since Rainmeter 5 can do the same
+- [FIX] Long values were cut off in the input fields
 
-**CryptoCurrencies - CoinCap:**
-- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
-- [NEW] API errors (e.g. monthly credit limit exceeded, invalid key) and connection errors are shown in the skin
-- [FIX] Settings skin: title and entry titles were not translated
-
-**CryptoCurrencies - CoinMarketCap:**
-- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
-- [NEW] Connection errors are shown in the skin
-- [FIX] Calc error in the Rainmeter log before the first data arrived
-
-**CryptoCurrencies - Binance:**
-- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
-
-**Currencies:**
-- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
-- [FIX] "Not enough substrings" errors in the Rainmeter log for values a symbol does not have
-
-**Earthquakes:**
-- [NEW] Connection errors are shown in the skin
+**CryptoCurrencies, Currencies, Stocks:**
+- [NEW] Added history line for the last 24 hours
+- [NEW] API and connection errors are now shown in the skin
 
 **Gallery:**
-- [NEW] Hint when the selected folder contains no images
-
-**Gallery Unsplash:**
-- [FIX] Logo was black on the dark title bar
+- [NEW] Added hint if there are no images in the folder
 
 **HWiNFO Monitor:**
-- [NEW] Sensor picker (settings skin or context menu > "Select sensors"): lists all sensors shared by HWiNFO with their current value, a click assigns a sensor to an entry, name and decimals can be changed there as well
-- [NEW] Tooltip on the title that points to the hover view
-- [TWEAK] Sensors that HWiNFO does not share are shown as "Index N: missing" with a tooltip that explains how to fix it
-- [TWEAK] Wider value column, values like "3786 MHz" or "1000 RPM" are no longer cut off
-- [TWEAK] Redesigned minimum/maximum/average view when hovering a sensor: highlighted row, colored symbols and a legend in the title
-- [FIX] Last sensor cut off at the bottom
-- [FIX] Too much space between the title and the first sensor
+- [NEW] Added sensor selection, no need to look up the index anymore
+- [TWEAK] Redone the min, max and average view
+- [FIX] Last sensor was cut off
 
 **Launcher:**
-- [NEW] Update window: opens automatically when a newer version is available and shows its changes, with download, "Remind me later" and "Skip this version"
-- [NEW] Switch "Check for updates automatically"
-- [TWEAK] Redrawn radio buttons in the style selection
-- [TWEAK] Style and colors have their own frames
+- [NEW] Added update window which shows the changes of the new version
 
 **Media Control:**
-- [NEW] PlayerName=Windows supports every app shown in the Windows media controls (Spotify, browsers, ...)
-- [FIX] Tidal logo was not shown in the web media control (typo in the file name)
-- [FIX] Web skins with cover: errors in the Rainmeter log while the browser has not delivered a cover, the placeholder is shown instead
+- [NEW] Added support for all players which use the Windows media controls
+- [FIX] Tidal logo was not shown
 
 **Notes:**
-- [NEW] Notes can be edited with several lines (Shift+Enter for a new line, Enter saves)
-- [TWEAK] Add and remove buttons moved to the title bar
-- [FIX] Title of note 5 could not be edited
-
-**Parcels:**
-- [TWEAK] Translated skin title (German, Dutch)
-
-**Ping:**
-- [TWEAK] Add and remove buttons moved to the title bar
-- [REMOVED] Leftover "DNSlookup size" settings (the DNSlookup view no longer exists)
+- [NEW] Notes can now have multiple lines
+- [FIX] Title of note 5 couldn't be edited
 
 **Power Control:**
-- [TWEAK] Each power plan has its own icon (leaf, scale, lightning) instead of dots
+- [TWEAK] Changed the icons of the power plans
 
 **RSS Reader:**
-- [NEW] Connection errors are shown in the skin
-- [NEW] Number of title lines (1-3) and text lines (0-10) selectable, date can be hidden (settings skin)
-- [NEW] Entry height adapts automatically to the selected lines
-- [NEW] Hover highlight and tooltip with the full description
-- [REMOVED] Height setting (replaced by the line settings)
-
-**Search:**
-- [FIX] "Measure not found" error in the Rainmeter log
+- [NEW] Added settings for the number of title and text lines
+- [REMOVED] Height setting, it's now calculated
 
 **Shortcuts:**
-- [NEW] Redesigned skin: grid with 1-6 columns, any number of rows, up to 12 shortcuts
-- [NEW] Selectable icon size (16-128 px) and labels on/off, the skin width grows automatically
-- [NEW] Drag & drop files or folders onto the skin to add them, the icon is extracted automatically
-- [NEW] Hover highlight for each shortcut
-- [NEW] Compact settings: one editor with previous/next arrows instead of a block per shortcut, remove button
-- [NEW] Add button (+) in the editor toolbar
-- [REMOVED] Count setting (replaced by the add and remove buttons)
-
-**Stocks:**
-- [NEW] History line behind the prices (last 24 hours, green when up, red when down), can be turned off in the settings skin
-- [FIX] "Not enough substrings" errors in the Rainmeter log for values a symbol does not have
+- [NEW] Redone the skin, up to 12 shortcuts in a grid
+- [NEW] Added drag & drop for files and folders
 
 **To-Do:**
-- [NEW] New skin: add tasks, tick them off, edit them in place and remove them
-- [NEW] Progress bar with counter and a button to remove all done tasks
-- [NEW] Settings skin: scale, width, opacity, progress bar on/off
-- [NEW] Move tasks up and down with the arrows shown on hover
-- [NEW] Due dates: end a task with @date (e.g. "Shopping @24.12" or "@05.01.2027"), shown on the right, orange when due today and red when overdue
-
-**Usage Monitor:**
-- [TWEAK] Context menu entry "Show GPU/VRAM" without the Windows 10/11 hint
-- [FIX] Settings skin: the frame line crossed the title of the custom counter section
+- [NEW] Added skin for tasks with due dates
 
 **Volume Control:**
-- [NEW] Size of the speaker icon can be set in the settings skin (12-32 px)
-- [NEW] Circle Analyzer: the bands as rays in green, yellow and red around a centre that pulses with the level
-- [NEW] Mirror Analyzer: bars mirrored at the centre line with peak dots
-- [NEW] Spectrum Analyzer: 24 bars in green, yellow and red with falling peak bars
-- [NEW] Histogram Analyzer: redrawn as a smooth wave in green, yellow and red, with peak lines for both channels
-- [NEW] Surround Analyzer: falling peak bar above every channel
-- [NEW] Block Analyzer: blocks fade out slowly instead of flickering and are brighter
-- [NEW] Falling peak markers on the two level bars of the volume skin
-- [NEW] Setting to show or hide the peak markers in the volume skin and the analyzers
-- [TWEAK] Slim slider handle that follows the height of the volume bar and no longer covers the percentage
+- [NEW] Added circle, mirror and spectrum analyzer
+- [NEW] Redone the histogram, surround and block analyzer
+- [NEW] Added peak markers
 
 ## 5.1.0 (2026-12-07)
 
 **General:**
-- [NEW] 10 new languages: French, Spanish, Italian, Portuguese, Dutch, Polish, Russian, Turkish, Japanese and Chinese (simplified)
-- [NEW] Bundled icons for 42 fiat currencies, used by all market skins (CoinCap icon as fallback)
-- [NEW] Included the JsonParser plugin (used by the CryptoCurrencies skins)
+- [NEW] Added 10 new languages: French, Spanish, Italian, Portuguese, Dutch, Polish, Russian, Turkish, Japanese and Chinese (simplified)
 - [TWEAK] Requires Rainmeter 4.5.28 or later
-- [TWEAK] Shortened German texts that did not fit
-- [TWEAK] Hover effects only redraw the affected element instead of the whole skin
-- [FIX] Overlapping entries when a skin is scaled (Scale > 1) in all skins with infinite entries
-- [FIX] First entry too close to the title / overlapping the source line in all skins with infinite entries
-- [FIX] Input fields: wrong positions and font name
-- [FIX] Encoding of several language and skin files
+- [FIX] Entries overlapped if the skin was scaled
 - [FIX] A CoinCap API key and personal folder paths were shipped with 5.0.0
 
 **BOINCstats:**
-- [REMOVED] All BOINCstats skins (BOINCstats, Best/Last ten days, Projects, Free-DC Badges)
-
-**Console:**
-- [FIX] Missing title icon
+- [REMOVED] All BOINCstats skins
 
 **CryptoCurrencies - Binance:**
-- [NEW] New skin with prices from the public Binance market data API, no API key needed
-- [NEW] Default target currency in the settings (EUR, USDT, USDC, BTC, ...), per coin changeable (e.g. BTC/USDT)
-- [NEW] Time span 1h/24h/7d for change and volume, tooltip with high/low/open price and number of trades
-- [NEW] Click a coin to open the Binance trading page, pairs that do not exist on Binance are marked
+- [NEW] Added skin for Binance (no API key needed)
 
 **CryptoCurrencies - CoinCap:**
-- [NEW] Tooltip with rank, market cap, supply, max. supply and average price (24h)
-- [NEW] Optional extra row with selectable content (settings skin)
-- [TWEAK] One API request for all coins instead of one per coin (saves API credits)
-- [TWEAK] Listed as "CryptoCurrencies - CoinCap" in the Launcher
-- [TWEAK] Same USD icon as the other market skins
+- [TWEAK] Uses now only one API request for all coins
 
 **CryptoCurrencies - CoinMarketCap:**
-- [NEW] New skin with quotes from the CoinMarketCap API (requires a free API key)
-- [NEW] Coin symbols instead of IDs, selectable target currency (shown as icon), change for 1h/24h/7d
-- [NEW] Tooltip with rank, market cap, dominance, supply, max. supply and the change over 1h to 90d
-- [NEW] Optional extra row with selectable content (settings skin)
+- [NEW] Added again since there are free API keys
 
-**Currencies:**
-- [NEW] Tooltip with open, previous close, day range, 52 weeks and time of the last trade
-- [NEW] Optional extra row with selectable content (settings skin)
-- [FIX] Target currency icon stuck on the download image (e.g. CHF)
-- [FIX] Pairs without slash in the CNBC symbol (e.g. EURRUB=) showed a wrong icon
-
-**Earthquakes:**
-- [NEW] Tooltip with time, magnitude (type), depth, distance, position, reporting agency and last update
-- [NEW] Optional extra row with selectable content (settings skin)
-- [TWEAK] The feed is downloaded once per refresh instead of once per entry
+**CryptoCurrencies, Currencies, Earthquakes, Stocks:**
+- [NEW] Added tooltips with more details
+- [NEW] Added optional extra row
 
 **Launcher:**
-- [NEW] Redesigned skin list: skin icons, toggle switches, the whole row is clickable
-- [NEW] Right-click on a skin opens its settings
-- [NEW] Language selection via dropdown, new language folders are detected automatically
-- [TWEAK] The update notice only appears for newer versions, a click opens the release page
-- [FIX] Title tooltip said "Open Deviantart" although the click opens GitHub
-- [FIX] Changing the language back did not work
-
-**Media Control:**
-- [FIX] Position of the progress bar and rating when the skin is scaled
+- [NEW] Redone the skin list
+- [FIX] Changing the language back didn't work
 
 **Parcels:**
-- [NEW] New skin which tracks parcels via the parcelsapp.com API (requires a free API key)
+- [NEW] Track parcels with parcelsapp.com (needs a free API key)
 
 **Ping:**
-- [TWEAK] Cleaner layout: Max | Avg | Current in columns, downtime counter next to the address, graph scales automatically
-- [FIX] Ping never answered (timeout was passed in seconds instead of milliseconds)
+- [TWEAK] Redone the layout
+- [FIX] Ping didn't work at all
 
 **RSS Reader Alternative:**
-- [REMOVED] reddit blocks anonymous RSS requests, use the RSS Reader for other feeds
+- [REMOVED] Reddit doesn't allow it anymore, use the RSS Reader for other feeds
 
 **Shutdown Control:**
-- [NEW] Presets for 5 / 15 / 30 / 60 minutes next to the custom minutes input
-- [NEW] Live countdown of the remaining time
-- [TWEAK] Every action starts from a neutral state, no Cancel needed before choosing another action
-- [TWEAK] Timed actions run inside the skin, no Windows shutdown timer is left behind
-- [FIX] The minute buttons and the minutes input did nothing
-
-**Stocks:**
-- [NEW] Tooltip with open, previous close, day range, 52 weeks, volume, market cap, P/E ratio, dividend yield and last trade
-- [NEW] Optional extra row with selectable content (settings skin)
-
-**Usage Monitor:**
-- [TWEAK] Faster colorizing of the process names
-- [FIX] Typos in the colorize tooltip
+- [NEW] Added presets and countdown
+- [FIX] Minutes input and buttons didn't work
 
 **Volume Control:**
 - [TWEAK] Better performance of the Block Analyzer
-- [FIX] "FTT" instead of "FFT" in the settings
 
 ## [5.0.0](https://github.com/Dudebaker/Gadgets-Additions/releases/tag/5.0.0) (2025-07-12)
 

@@ -8,12 +8,25 @@ MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat# "USDEUR" "#VarPath#"
 
 [MeterMarketRepeat#Value]
 Meter=TextEdit
-MeterStyle=StyleDefault | StyleDisabled | StyleFrameTextEdit | StyleFrameTextEditMedium
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameTextEdit | StyleFrameTextEditMediumLeft
 MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat# "USDEUR" "#VarPath#"]#Regenerate#[!Refresh]
 InitialText=#MarketRepeat##
 OnSubmitAction=[!WriteKeyValue Variables MarketRepeat# "[$Input]" "#VarPath#"]#Regenerate#[!Refresh]
-OnFocusAction=[!HideMeter MeterMarketRepeat#Help][!SetOption #CURRENTSECTION# X "([MeterSettingsMarketNamesFrame:X] + 3)"][!SetOption #CURRENTSECTION# W "(([MeterSettingsMarketNamesFrame:W]) - 8)"][!UpdateMeter #CURRENTSECTION#][!TextEdit:SelectAll][!Redraw]
-OnDismissAction=[!SetOption #CURRENTSECTION# X ""][!SetOption #CURRENTSECTION# W ""][!TextEdit:Reset][!UpdateMeter #CURRENTSECTION#][!ShowMeter MeterMarketRepeat#Help][!Redraw]
+OnFocusAction=[!HideMeter MeterMarketRepeat#Help][!HideMeter MeterMarketRepeat#AlarmValue][!SetOption #CURRENTSECTION# X "([MeterSettingsMarketNamesFrame:X] + 3)"][!SetOption #CURRENTSECTION# W "(([MeterSettingsMarketNamesFrame:W]) - 8)"][!UpdateMeter #CURRENTSECTION#][!TextEdit:SelectAll][!Redraw]
+OnDismissAction=[!SetOption #CURRENTSECTION# X ""][!SetOption #CURRENTSECTION# W ""][!TextEdit:Reset][!UpdateMeter #CURRENTSECTION#][!ShowMeter MeterMarketRepeat#Help][!ShowMeter MeterMarketRepeat#AlarmValue][!Redraw]
+
+[MeterMarketRepeat#AlarmValue]
+Meter=TextEdit
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameTextEdit | StyleFrameTextEditMedium
+PlaceholderText=#LANG_SETTINGS_ALARM#
+PlaceholderFontColor=170,170,170,255
+ToolTipTitle=#LANG_SETTINGS_ALARM#
+ToolTipText=#LANG_SETTINGS_ALARM_TOOLTIP_DESC#
+ToolTipIcon=Info
+MaxLength=40
+MiddleMouseUpAction=[!SetOption MeasureAlarmInput String ""][!UpdateMeasure MeasureAlarmInput][!CommandMeasure MeasureAlarm "Set(Repeat#, 'MeasureAlarmInput')"]
+OnSubmitAction=[!SetOption MeasureAlarmInput String "[$Input]"][!UpdateMeasure MeasureAlarmInput][!CommandMeasure MeasureAlarm "Set(Repeat#, 'MeasureAlarmInput')"]
+OnDismissAction=[!CommandMeasure MeasureAlarm "Show()"]
 
 ; Help icons
 [MeterMarketRepeat#Help]

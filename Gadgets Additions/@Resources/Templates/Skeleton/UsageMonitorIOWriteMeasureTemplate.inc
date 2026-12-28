@@ -13,3 +13,5 @@ Disabled=#Disabled#
 [MeasureIOWriteRepeat#ForScaling]
 Measure=Calc
 Formula=MeasureIOWriteRepeat#
+Substitute=".":"[MeasureNumberDecimal]"
+DynamicVariables=1

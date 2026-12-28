@@ -12,7 +12,7 @@ URL=[MeasureEarthquakesEntryRepeat#]
 StringIndex=1
 RegExp=(?siU)"flynn_region": "(.*)",
 StringIndex2=1
-Substitute="":"loading..."
+Substitute="":"#LANG_LOADING#"
 UpdateRate=#RefReshRate#
 
 [MeasureEarthquakesEntryRepeat#Id]

@@ -7,34 +7,41 @@
 This suite was created as addition to [SilverAzide's suite](https://github.com/SilverAzide/Gadgets) to complete the move of our beloved Addgadgets.com collection from Windows Sidebar-Gadgets to Rainmeter.
 Since many things like power control or volume control were never covered by Addgadgets, Orbmu2k's gadgets were a great addition at the time, so some gadgets were also redone for the suite.
 
-Over time, many more gadgets have been added to the suite which none of both awesome collections ever had.
+Over time, many more gadgets have been added to the suite which neither of these awesome collections ever had.
 
-[![Download](https://img.shields.io/github/v/release/Dudebaker/Gadgets-Additions?logo=github&label=Click%20here%20to%20download&color=blueviolet&style=for-the-badge)](https://github.com/Dudebaker/Gadgets-Additions/releases/download/6.0.0/Gadgets.Additions_6.0.0.rmskin)
+[![Download](https://img.shields.io/github/v/release/Dudebaker/Gadgets-Additions?logo=github&label=Click%20here%20to%20download&color=blueviolet&style=for-the-badge)](https://github.com/Dudebaker/Gadgets-Additions/releases/download/6.1.0/Gadgets.Additions_6.1.0.rmskin)
+
+**Get help on the Rainmeter forums**
+
+[![Rainmeter Forum](https://img.shields.io/badge/Rainmeter%20Forum-Gadgets%20Additions-2a6e9b?style=flat-square&logo=rainmeter&logoColor=2a6e9b&labelColor=f0f0f0)](https://forum.rainmeter.net/viewtopic.php?f=27&t=26610)
 
 ## Styling
 
-You can choose between several different styles through the **launcher skin** to set it globally and customize some of the used colors:
+You can choose between several different styles through the settings of the **launcher skin** to set it globally and customize some of the used colors:
 * **Default:** Typical gradient styled background we know and love
 * **Blurred Edges:** Colored Background (changeable) with blurred edges
 * **Solid Color:** Colored Background (changeable)
-* **Solid Accent:** Colored background, uses the defined windows accent color
+* **Solid Accent:** Colored background, uses the defined Windows accent color (bright colors are darkened, so the texts stay readable)
 * **Modern Gadgets:** Matches mostly the Modern Gadgets style by raiguard
 * **Glass Blur:** Windows 7 styled blurred background (Aero)
 * **Glass Acrylic:** Windows 10 styled blurred background
 
 Each skin has a settings skin and **can be scaled individually for any resolution**.
+The size of the Launcher and all settings windows can be set in the settings of the **launcher skin** (75 - 300 %).
 
 Detailed descriptions for each setting can be found via tooltips, easily accessible by hovering the question mark icon next to the setting.
 
 ## Language
 
 The suite has multi language support. Included languages: English, German, French, Spanish, Italian, Portuguese,
-Dutch, Polish, Russian, Turkish, Japanese and Chinese (simplified). Choose the language in the **launcher skin**.
+Dutch, Polish, Russian, Turkish, Japanese and Chinese (simplified). Choose the language in the settings of the **launcher skin**.
+
+Numbers are shown with the decimal and thousands separators set in Windows.
 
 The translations other than English and German were created with the help of AI. If you find a wrong or clumsy
 translation, please open an issue or a pull request.
 
-You can create your own languages by copying the existing files in an own folder and translate them.
+You can create your own languages by copying the existing files into an own folder and translating them.
 The Launcher detects new language folders automatically (every folder in `@Resources\Languages` with a `Global.inc`,
 up to 12 languages).
 
@@ -62,7 +69,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
   - Shows metadata from a web media player and the cover-image if available, hover the skin to reveal the controls
   - A browser extension has to be installed! [Chrome](https://chromewebstore.google.com/detail/webnowplaying/jfakgfcdgpghbbefmdfjkbdlibjgnbli) [Firefox](https://addons.mozilla.org/en-US/firefox/addon/webnowplaying/)
   - Supported sites: Amazon Music, Deezer, Google Play Music, Pandora, Plex (Music), PocketCasts, Soundcloud, Spotify, Tidal, Twitch, Youtube, ...
-  - Additionally the skin supports the Spotify Desktop App (including the cover what does not work with the Local Media Control)
+  - Additionally the skin supports the Spotify Desktop App (including the cover, which does not work with the Local Media Control)
   - If Rainmeter crashes on start/refresh, the WebNowPlaying plugin cannot open its local web server: add `127.0.0.1` to the
     listen list (`netsh http add iplisten ipaddress=127.0.0.1` as admin) or deactivate the Web Media Control
 * Shows Title progression in percent, time and background-bar
@@ -123,8 +130,10 @@ You can send me your files or create a pull-request on GitHub so the files will 
 * Shows an infinite amount of HWiNFO sensors ([HWiNFO](https://www.hwinfo.com/) required!)
 * HowTo configure your sensors: [Rainmeter Documentation](https://docs.rainmeter.net/tips/hwinfo/)
 * Sensor picker: lists all sensors shared by HWiNFO with their current value, a click assigns a sensor to an entry
+* Limit per sensor: the entry turns red when the value is above or below it (e.g. **85**, **<500** or **<500 >2000**)
 * The displayed name can be customized for each sensor individually or leave the name-variable blank to use the sensor-name returned by HWiNFO
 * All colors can be customized
+* Optional history line behind every sensor (last minutes)
 * Hover a sensor to show its minimum, maximum and average value in a highlighted row (the title shows the legend)
 
 
@@ -132,7 +141,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 **Keylocks**
 
 [![](Screenshots/keylocks.png)](Screenshots/keylocks.png)
-* Shows the lock status of Numlock, Capslock and Scrollock
+* Shows the lock status of Num Lock, Caps Lock and Scroll Lock
 
 
 
@@ -141,13 +150,17 @@ You can send me your files or create a pull-request on GitHub so the files will 
 [![](Screenshots/launcher.png)](Screenshots/launcher.png)
 [![](Screenshots/update_checker.png)](Screenshots/update_checker.png)
 
-* Lists all of my skins with their icon and state (toggle switch)
-* Easy way to open/close each skin – click anywhere on the row, right-click opens the settings of the skin
-* Enable/Disable custom context menu suite wide
-* Language selection (dropdown, new language folders are detected automatically)
-* Select the style suite wide (radio buttons)
-* Change the used colors via RGBA values or ColorPicker
-* Update window: checks GitHub every few hours and opens with the changes of the new version (download, remind me later, skip this version); can be turned off in the Launcher
+* Lists all of my skins by category (System, Media, Markets, Web) with their icon and state (toggle switch)
+* Shows a preview image of the skin under the mouse
+* Easy way to open/close each skin – click anywhere on the row, the gear button or a right-click opens the settings of the skin
+* Settings for the whole suite in an own settings skin:
+  * Enable/Disable custom context menu suite wide
+  * Language selection (dropdown, new language folders are detected automatically)
+  * Select the style suite wide (radio buttons)
+  * Change the used colors via RGBA values or ColorPicker
+  * Size of the Launcher and all settings windows
+  * Backup: save the settings of all skins in one file and restore them, e.g. on a new PC (the file contains your API keys, do not share it)
+* Update window: checks GitHub every few hours and opens with the changes of the new version (download, remind me later, skip this version); can be turned off in the settings of the Launcher
 
 
 
@@ -164,7 +177,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 [![](Screenshots/ping.png)](Screenshots/ping.png)
 
-* Shows a ping monitor for an infinite amount destinations which works with any address/IP
+* Shows a ping monitor for an infinite amount of destinations, works with any address/IP
 * Click the start button to start/stop the monitoring of an entry
 * Max, average and current latency in columns, downtime counter next to the address (turns red after a timeout)
 * Latency graph which scales automatically
@@ -194,7 +207,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 [![](Screenshots/search.png)](Screenshots/search.png)
 
 * Shows a windows search bar
-* As default the search is globally but can be changed to only indexed files
+* As default the search is global but can be changed to only indexed files
 
 
 
@@ -235,7 +248,12 @@ You can send me your files or create a pull-request on GitHub so the files will 
 * Shows information about the computer, logged-in user and OS:
   - Computer name
   - Domain-name/Workgroup-name and username
-  - OS version, architecture (32/64bit) and build number
+  - OS version, architecture (32/64bit) and build number with the update revision
+  - Uptime, the tooltip shows when the computer was started
+  - Optional: model or mainboard, CPU, graphics card, memory and BIOS version
+* Shows a notice while Windows waits for a restart, e.g. after updates
+* A click on a row copies its value
+* Every row can be turned on or off in the settings skin
 
 
 
@@ -271,6 +289,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
   - IO-READ
   - IO-WRITE
   - Custom
+* Optional history line behind the totals (last minutes)
 * The GPU/VRAM entries can be hidden via the context menu
 * Each category can be clicked to open another skin which shows the top processes (infinite amount)
 * Features:
@@ -324,7 +343,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 * Shows status, last event, location and date, colored by status (delivered, in transit, pickup, returned)
 * Click a parcel to open its tracking page
 * **Requires API-Key!**
-  - Get your key from: [https://parcelsapp.com/api](https://parcelsapp.com/api)
+  - Get your key from: [https://parcelsapp.com/developers](https://parcelsapp.com/developers)
   - Refresh rate is at least 10 minutes to save API quota
 * Set the destination country of your parcels in the settings (ISO code like AT/DE or English name), most carriers need it
 * If a parcel can't be tracked the reason is shown (e.g. destination country required, carrier needs more data)
@@ -358,6 +377,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 * Shows an infinite amount of cryptocurrencies fetched from the public [Binance](https://www.binance.com/) market data API
 * Optional history line behind the prices (last 24 hours, collected while the skin is running)
+* Price alarm per entry: the entry is highlighted when the price reaches the target (e.g. **>50000**, **<40000** or both)
 * **No API key needed**, no credits – one small request per coin (default refresh every 60 seconds, minimum 10 seconds)
 * Use the coin symbol as listed on Binance, e.g. BTC, ETH, SOL
 * Default target currency in the settings (EUR, USDT, USDC, FDUSD, BTC, ETH, BNB, TRY, BRL, JPY, ...; USD = USDT)
@@ -375,7 +395,8 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 * Shows an infinite amount of cryptocurrencies fetched from [CoinCap.io](https://www.coincap.io/)
 * Optional history line behind the prices (last 24 hours, collected while the skin is running)
-* Use the coin-name out of the the URL from [CoinCap.io](https://www.coincap.io/)
+* Price alarm per entry: the entry is highlighted when the price reaches the target (e.g. **>50000**, **<40000** or both)
+* Use the coin-name out of the URL from [CoinCap.io](https://www.coincap.io/)
   - Examples: BTC use bitcoin, for BNB use binance-coin
   - Example URL: [https://coincap.io/assets/**bitcoin**](https://coincap.io/assets/bitcoin)
 * Only USD as target is possible!
@@ -395,6 +416,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 * Alternative to the CoinCap skin, shows an infinite amount of cryptocurrencies fetched from [CoinMarketCap](https://coinmarketcap.com/)
 * Optional history line behind the prices (last 24 hours, collected while the skin is running)
+* Price alarm per entry: the entry is highlighted when the price reaches the target (e.g. **>50000**, **<40000** or both)
 * Use the coin symbol, e.g. BTC, ETH, SOL
 * Target currency selectable (e.g. EUR, USD, CHF), change shown for 1h / 24h / 7d
 * All coins are fetched with one request per refresh (default every 15 minutes, minimum 5 minutes)
@@ -414,6 +436,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 * Shows an infinite amount of currencies fetched from [CNBC](https://www.cnbc.com/)
 * Optional history line behind the prices (last 24 hours, collected while the skin is running)
+* Price alarm per entry: the entry is highlighted when the price reaches the target (e.g. **>1.15**, **<1.05** or both)
 * Use the symbol string out of the given URL from [CNBC](https://www.cnbc.com/)
   - Examples: USDEUR, GBP=, EUR=, JPY=, EURCH=
   - Example URL: [https://www.cnbc.com/quotes/?symbol=**USDEUR**](https://www.cnbc.com/quotes/?symbol=USDEUR)
@@ -430,6 +453,7 @@ You can send me your files or create a pull-request on GitHub so the files will 
 
 * Shows an infinite amount of stocks fetched from [CNBC](https://www.cnbc.com/)
 * Optional history line behind the prices (last 24 hours, collected while the skin is running)
+* Price alarm per entry: the entry is highlighted when the price reaches the target (e.g. **>200**, **<150** or both)
 * Use the symbol string out of the given URL from [CNBC](https://www.cnbc.com/)
   - Examples: .DJI, DAX, GOOGL, MSFT, .SPX, @GC.1
   - Example URL: [https://www.cnbc.com/quotes/**.DJI**](https://www.cnbc.com/quotes/.DJI)

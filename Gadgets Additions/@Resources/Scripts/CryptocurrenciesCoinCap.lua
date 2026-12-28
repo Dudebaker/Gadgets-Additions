@@ -24,6 +24,14 @@ function Update()
 
 	if SKIN:GetVariable('Disabled', '0') ~= '0' or #list == 0 then return 0 end
 
+	if tostring(SKIN:GetVariable('APIKey', '') or ''):match('^%s*$') then
+		SKIN:Bang('!SetOption', loadingMeter, 'Text', '#LANG_CRYPTOCURRENCIES_APIKEY_MISSING#')
+		SKIN:Bang('!SetVariable', 'Disabled', '1')
+		SKIN:Bang('!UpdateMeter', '*')
+		SKIN:Bang('!Redraw')
+		return 0
+	end
+
 	local base = SKIN:GetVariable('URLAPI', ''):gsub('/+$', '')
 	SKIN:Bang('!SetOption', parentMeasure, 'URL', base .. '?ids=' .. table.concat(list, ','))
 	SKIN:Bang('!EnableMeasure', parentMeasure)

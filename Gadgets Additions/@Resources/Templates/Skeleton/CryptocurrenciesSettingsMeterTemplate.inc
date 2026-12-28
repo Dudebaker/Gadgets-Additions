@@ -1,8 +1,13 @@
 ; MarketRepeat#
+[MeterSettingsMarketRepeat#FrameSize]
+Meter=String
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameSize
+Text=#LANG_CRYPTOCURRENCIES_SETTINGS_CRYPTO# Repeat#
+
 [MeterSettingsMarketRepeat#Frame]
-Meter=Image
+Meter=Shape
 MeterStyle=StyleDefault | StyleDisabled | StyleFrame
-H=50
+H=68
 
 [MeterSettingsMarketRepeat#Title]
 Meter=String
@@ -33,7 +38,7 @@ MiddleMouseUpAction=[!WriteKeyValue Variables MarketRepeat#NumOfDecimals "2" "#V
 InitialText=#MarketRepeat#NumOfDecimals#
 InputFilter=Decimal
 MaxLength=2
-OnSubmitAction=[!WriteKeyValue Variables MarketRepeat#NumOfDecimals "[$Input]" "#VarPath#"][!RefreshGroup Cryptocurrencies][!Refresh]
+OnSubmitAction=[!WriteKeyValue Variables MarketRepeat#NumOfDecimals (Clamp((1[$Input]=1?#MarketRepeat#NumOfDecimals#:0[$Input]),0,10)) "#VarPath#"][!RefreshGroup Cryptocurrencies][!Refresh]
 MouseScrollUpAction=[!WriteKeyValue Variables MarketRepeat#NumOfDecimals (Clamp((#MarketRepeat#NumOfDecimals#+1),0,10)) "#VarPath#"][!RefreshGroup Cryptocurrencies][!Refresh]
 MouseScrollDownAction=[!WriteKeyValue Variables MarketRepeat#NumOfDecimals (Clamp((#MarketRepeat#NumOfDecimals#-1),0,10)) "#VarPath#"][!RefreshGroup Cryptocurrencies][!Refresh]
 
@@ -59,6 +64,20 @@ H=13
 LeftMouseUpAction=[!WriteKeyValue Variables MarketRepeat#NumOfDecimals (Clamp((#MarketRepeat#NumOfDecimals#-1),0,10)) "#VarPath#"][!RefreshGroup Cryptocurrencies][!Refresh]
 ToolTipText=#LANG_SETTINGS_DECREASE#
 
+[MeterMarketRepeat#AlarmTitle]
+Meter=String
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameText
+Text=#LANG_SETTINGS_ALARM#
+LeftMouseUpAction=[!TextEdit:Focus MeterMarketRepeat#AlarmValue]
+
+[MeterMarketRepeat#AlarmValue]
+Meter=TextEdit
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameTextEdit | StyleFrameTextEditMedium
+MaxLength=40
+MiddleMouseUpAction=[!SetOption MeasureAlarmInput String ""][!UpdateMeasure MeasureAlarmInput][!CommandMeasure MeasureAlarm "Set(Repeat#, 'MeasureAlarmInput')"]
+OnSubmitAction=[!SetOption MeasureAlarmInput String "[$Input]"][!UpdateMeasure MeasureAlarmInput][!CommandMeasure MeasureAlarm "Set(Repeat#, 'MeasureAlarmInput')"]
+OnDismissAction=[!CommandMeasure MeasureAlarm "Show()"]
+
 ; Help icons
 [MeterMarketRepeat#Help]
 Meter=SVG
@@ -77,3 +96,12 @@ Y=([MeterMarketRepeat#NumOfDecimals:Y])
 H=([MeterMarketRepeat#NumOfDecimals:H])
 ToolTipTitle=#LANG_SETTINGS_DECIMALS_TOOLTIP_TITLE#
 ToolTipText=#LANG_SETTINGS_DECIMALS_TOOLTIP_DESC#
+
+[MeterMarketRepeat#AlarmHelp]
+Meter=SVG
+MeterStyle=StyleDefault | StyleDisabled | StyleFrameHelp
+X=([MeterMarketRepeat#AlarmTitle:XW] + 4)
+Y=([MeterMarketRepeat#AlarmTitle:Y])
+H=([MeterMarketRepeat#AlarmTitle:H])
+ToolTipTitle=#LANG_SETTINGS_ALARM#
+ToolTipText=#LANG_SETTINGS_ALARM_TOOLTIP_DESC#

@@ -1,4 +1,12 @@
 ; MarketRepeat# Measures
+; Entry without an ID: say so and do not load, therefore before the other measures
+[MeasureMarketRepeat#Empty]
+Measure=String
+String=#MarketRepeat##
+IfMatch=^\s*(#.*#)?\s*$
+IfMatchAction=[!SetOption MeterMarketRepeat#Name MeasureName ""][!SetOption MeterMarketRepeat#Name Text "#LANG_ENTRY_EMPTY#"][!DisableMeasure MeasureMarketRepeat#][!UpdateMeter MeterMarketRepeat#Name][!Redraw]
+UpdateDivider=-1
+
 [MeasureMarketRepeat#]
 Measure=WebParser
 DynamicVariables=1
@@ -22,7 +30,7 @@ URL=[MeasureMarketRepeat#]
 StringIndex=1
 RegExp=#RegExpName#
 StringIndex2=1
-Substitute="":"loading","\u002F":" / "
+Substitute="":"#LANG_LOADING#","\u002F":" / "
 UpdateRate=#RefreshRate#
 
 [MeasureMarketRepeat#CurrencyBase]
@@ -156,7 +164,7 @@ URL=[MeasureMarketRepeat#]
 StringIndex=1
 RegExp=#RegExpChange#
 StringIndex2=1
-Substitute="UNCH":"","":"0.00","+":"","-":""
+Substitute="UNCH":"","":"0.00","+":""
 UpdateRate=#RefreshRate#
 
 [MeasureMarketRepeat#ChangePercent]
@@ -175,3 +183,5 @@ IfBelowValue=0
 IfBelowAction=[!SetOption MeterMarketRepeat#ChangeValue FontColor "#FontColorMarketDown#"][!Redraw]
 IfAboveValue=0
 IfAboveAction=[!SetOption MeterMarketRepeat#ChangeValue FontColor "#FontColorMarketUp#"][!Redraw]
+Substitute=".":"[MeasureNumberDecimal]"
+DynamicVariables=1

@@ -13,3 +13,5 @@ Disabled=#Disabled#
 [MeasureRAMRepeat#ForScaling]
 Measure=Calc
 Formula=MeasureRAMRepeat#
+Substitute=".":"[MeasureNumberDecimal]"
+DynamicVariables=1

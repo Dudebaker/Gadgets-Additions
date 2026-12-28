@@ -6,7 +6,7 @@ CoinCapField=name
 Group=CoinCapData
 UpdateDivider=-1
 DynamicVariables=1
-Substitute="":"loading"
+Substitute="":"#LANG_LOADING#"
 
 [MeasureMarketRepeat#Symbol]
 Measure=String
@@ -44,6 +44,7 @@ Substitute="":"0.00"
 Measure=Calc
 DynamicVariables=1
 Formula=([MeasureMarketRepeat#Price])
+Substitute=".":"[MeasureNumberDecimal]"
 
 [MeasureMarketRepeat#Change]
 Measure=String
@@ -62,6 +63,7 @@ IfBelowValue=0
 IfBelowAction=[!SetOption MeterMarketRepeat#ChangePercentValue FontColor "#FontColorMarketDown#"][!SetOption MeterMarketRepeat#ChangeValue FontColor "#FontColorMarketDown#"][!Redraw]
 IfAboveValue=0
 IfAboveAction=[!SetOption MeterMarketRepeat#ChangePercentValue FontColor "#FontColorMarketUp#"][!SetOption MeterMarketRepeat#ChangeValue FontColor "#FontColorMarketUp#"][!Redraw]
+Substitute=".":"[MeasureNumberDecimal]"
 
 [MeasureMarketRepeat#Volume]
 Measure=String
@@ -77,6 +79,7 @@ Measure=Calc
 DynamicVariables=1
 Formula=([MeasureMarketRepeat#Volume]/1000000)
 Disabled=((#CountSection1# < 1) ? 1 : 0)
+Substitute=".":"[MeasureNumberDecimal]"
 
 ; Details for the tooltip and the extra row
 [MeasureMarketRepeat#Rank]
@@ -101,6 +104,7 @@ Substitute="null":"0","":"0"
 Measure=Calc
 DynamicVariables=1
 Formula=([MeasureMarketRepeat#MarketCap]/1000000000)
+Substitute=".":"[MeasureNumberDecimal]"
 
 [MeasureMarketRepeat#Supply]
 Measure=String
@@ -115,6 +119,7 @@ Substitute="null":"0","":"0"
 Measure=Calc
 DynamicVariables=1
 Formula=([MeasureMarketRepeat#Supply]/1000000)
+Substitute=".":"[MeasureNumberDecimal]"
 
 [MeasureMarketRepeat#MaxSupply]
 Measure=String
@@ -139,4 +144,12 @@ Substitute="null":"0","":"0"
 Measure=Calc
 DynamicVariables=1
 Formula=([MeasureMarketRepeat#Vwap])
+Substitute=".":"[MeasureNumberDecimal]"
 
+; Entry without an ID: say so instead of loading forever
+[MeasureMarketRepeat#Empty]
+Measure=String
+String=#MarketRepeat##
+IfMatch=^\s*(#.*#)?\s*$
+IfMatchAction=[!SetOption MeterMarketRepeat#Name MeasureName ""][!SetOption MeterMarketRepeat#Name Text "#LANG_ENTRY_EMPTY#"][!UpdateMeter MeterMarketRepeat#Name][!Redraw]
+UpdateDivider=-1
